@@ -1,31 +1,28 @@
-import { Suspense, lazy } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import AvailabilityModal from './components/AvailabilityModal';
 import Home from './pages/Home';
+import About from './pages/About';
+import Projects from './pages/Projects';
+import Skills from './components/Skills';
+import Contact from './pages/Contact';
+import ScrollToTopButton from './components/ScrollToTopButton';
 import { ThemeProvider } from './contexts/ThemeContext';
-
-const About = lazy(() => import('./pages/About'));
-const Skills = lazy(() => import('./components/Skills'));
-const Projects = lazy(() => import('./pages/Projects'));
-const Contact = lazy(() => import('./pages/Contact'));
 
 function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen overflow-x-hidden bg-white dark:bg-gray-900 transition-colors duration-200">
+      <div className="min-h-screen flex flex-col bg-white dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 transition-colors duration-200">
         <Navbar />
-        <main>
+        <main className="flex-grow">
+          {/* Recruiter-first flow: Overview -> Experience & Education -> Featured Projects -> Technical Skills -> Contact */}
           <Home />
-          <Suspense fallback={<div className="flex items-center justify-center py-20 text-primary dark:text-gray-300">Loading section...</div>}>
-            <About />
-            <Projects />
-            <Skills />
-            <Contact />
-          </Suspense>
+          <About />
+          <Projects />
+          <Skills />
+          <Contact />
         </main>
         <Footer />
-        <AvailabilityModal />
+        <ScrollToTopButton />
       </div>
     </ThemeProvider>
   );

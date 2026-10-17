@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaWhatsapp, FaEnvelope, FaTimes, FaBriefcase } from 'react-icons/fa';
 
 function AvailabilityModal() {
-  const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(true);
 
   // Auto-show after 3 seconds, then minimize after 10 seconds

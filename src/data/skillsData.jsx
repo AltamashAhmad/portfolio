@@ -1,54 +1,257 @@
-import { 
-  FaReact, FaNodeJs, FaJava, FaServer, FaGithub, FaDocker, FaAws, FaJs, FaPython
-} from 'react-icons/fa';
-import { 
-  SiSpringboot, SiMysql, SiMongodb, SiRedis, 
-  SiTailwindcss, SiExpress, SiCplusplus, SiTypescript,
-  SiMantine, SiSwagger, SiNestjs, SiPostgresql, 
-  SiFirebase, SiPrisma, SiJest
-} from 'react-icons/si';
-import { TbBrandNextjs } from 'react-icons/tb';
-import { BsGearFill } from 'react-icons/bs';
+import {
+  FaReact,
+  FaNodeJs,
+  FaServer,
+  FaGithub,
+  FaDocker,
+  FaAws,
+  FaJs,
+  FaLock,
+  FaRobot,
+  FaBrain,
+  FaProjectDiagram,
+  FaTachometerAlt,
+} from "react-icons/fa";
+import {
+  SiMongodb,
+  SiRedis,
+  SiTailwindcss,
+  SiExpress,
+  SiTypescript,
+  SiMantine,
+  SiSwagger,
+  SiNestjs,
+  SiPostgresql,
+  SiFirebase,
+  SiPrisma,
+  SiJest,
+  SiFramer,
+  SiPostman,
+  SiGithubactions,
+} from "react-icons/si";
+import { TbBrandNextjs } from "react-icons/tb";
 
 export const categories = [
-  { id: 'all', name: 'All Skills' },
-  { id: 'languages', name: 'Languages' },
-  { id: 'frontend', name: 'Frontend' },
-  { id: 'backend', name: 'Backend' },
-  { id: 'database', name: 'Database' },
-  { id: 'devops', name: 'DevOps & Tools' }
+  {
+    id: "all",
+    name: "All Domains",
+    description: "Complete full-stack, GenAI, backend, and cloud engineering stack",
+  },
+  {
+    id: "frontend",
+    name: "Frontend Architecture",
+    description:
+      "Next.js 14/16, React 18/19, TypeScript, Tailwind CSS, Framer Motion, Mantine UI, responsive UI, performance optimization",
+  },
+  {
+    id: "genai",
+    name: "Enterprise GenAI",
+    description:
+      "Interactive AI applications, agent-style workflows, OpenAI, Groq/Llama, Gemini, OpenRouter, streaming responses, prompt orchestration, evaluation scorecards",
+  },
+  {
+    id: "backend",
+    name: "Backend & Data",
+    description:
+      "Node.js, Express 5, NestJS, REST APIs, authentication/authorization, PostgreSQL, Prisma ORM, Redis, MongoDB, Firebase",
+  },
+  {
+    id: "cloud",
+    name: "Cloud & Quality",
+    description:
+      "Amazon Web Services, CDN, DNS/SSL, GitHub Actions, CI/CD, Docker, Jest, Supertest, Postman, Swagger, Git/GitHub, security and performance testing",
+  },
 ];
 
 export const coreSkillNames = [
-  "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "NestJS", 
-  "PostgreSQL", "MongoDB", "Tailwind CSS", "AWS"
+  "Next.js 14/16",
+  "React 18/19",
+  "TypeScript",
+  "Tailwind CSS",
+  "Multi-Model AI Orchestration",
+  "OpenAI / Gemini / Llama",
+  "Node.js & Express 5",
+  "NestJS",
+  "PostgreSQL & Prisma",
+  "Redis",
+  "Amazon Web Services",
+  "CI/CD & GitHub Actions",
 ];
 
 export const skillsData = [
-  { name: "JavaScript", level: 90, category: "languages", icon: <FaJs className="text-yellow-400" /> },
-  { name: "TypeScript", level: 85, category: "languages", icon: <SiTypescript className="text-blue-500" /> },
-  { name: "Python", level: 80, category: "languages", icon: <FaPython className="text-blue-500" /> },
-  { name: "Java", level: 85, category: "languages", icon: <FaJava className="text-red-500" /> },
-  { name: "C++", level: 80, category: "languages", icon: <SiCplusplus className="text-blue-600" /> },
-  { name: "React", level: 90, category: "frontend", icon: <FaReact className="text-blue-400" /> },
-  { name: "Next.js", level: 85, category: "frontend", icon: <TbBrandNextjs className="text-black" /> },
-  { name: "Tailwind CSS", level: 90, category: "frontend", icon: <SiTailwindcss className="text-cyan-500" /> },
-  { name: "Mantine UI", level: 85, category: "frontend", icon: <SiMantine className="text-blue-600" /> },
-  { name: "Node.js", level: 90, category: "backend", icon: <FaNodeJs className="text-green-600" /> },
-  { name: "NestJS", level: 85, category: "backend", icon: <SiNestjs className="text-red-600" /> },
-  { name: "Express.js", level: 85, category: "backend", icon: <SiExpress className="text-gray-600" /> },
-  { name: "Spring Boot", level: 75, category: "backend", icon: <SiSpringboot className="text-green-500" /> },
-  { name: "REST APIs", level: 90, category: "backend", icon: <FaServer className="text-gray-600" /> },
-  { name: "PostgreSQL", level: 85, category: "database", icon: <SiPostgresql className="text-blue-700" /> },
-  { name: "MongoDB", level: 85, category: "database", icon: <SiMongodb className="text-green-500" /> },
-  { name: "Redis", level: 80, category: "database", icon: <SiRedis className="text-red-600" /> },
-  { name: "MySQL", level: 80, category: "database", icon: <SiMysql className="text-blue-800" /> },
-  { name: "Prisma ORM", level: 85, category: "database", icon: <SiPrisma className="text-blue-800" /> },
-  { name: "Git & GitHub", level: 90, category: "devops", icon: <FaGithub className="text-gray-800" /> },
-  { name: "Docker", level: 75, category: "devops", icon: <FaDocker className="text-blue-500" /> },
-  { name: "AWS", level: 75, category: "devops", icon: <FaAws className="text-orange-500" /> },
-  { name: "CI/CD", level: 80, category: "devops", icon: <BsGearFill className="text-blue-500" /> },
-  { name: "Firebase", level: 80, category: "devops", icon: <SiFirebase className="text-yellow-500" /> },
-  { name: "Jest", level: 75, category: "devops", icon: <SiJest className="text-red-700" /> },
-  { name: "Swagger", level: 80, category: "devops", icon: <SiSwagger className="text-green-600" /> }
+  // Frontend
+  {
+    name: "Next.js 14/16",
+    category: "frontend",
+    context: "zylosmart.com · 15+ production pages across 10 categories",
+    icon: <TbBrandNextjs className="text-zinc-900 dark:text-white" />,
+  },
+  {
+    name: "React 18/19",
+    category: "frontend",
+    context: "One Point Interview AI · Quvor ShoppingEventVIP",
+    icon: <FaReact className="text-sky-500" />,
+  },
+  {
+    name: "TypeScript",
+    category: "frontend",
+    context: "Zylo Storefront & ERP · Property Listing Platform",
+    icon: <SiTypescript className="text-blue-600" />,
+  },
+  {
+    name: "JavaScript (ES2024)",
+    category: "frontend",
+    context: "Full-stack web applications & real-time dashboards",
+    icon: <FaJs className="text-amber-500" />,
+  },
+  {
+    name: "Tailwind CSS",
+    category: "frontend",
+    context: "zylosmart.com · One Point Interview AI · Design Systems",
+    icon: <SiTailwindcss className="text-cyan-500" />,
+  },
+  {
+    name: "Framer Motion",
+    category: "frontend",
+    context: "zylosmart.com interactive product animations",
+    icon: <SiFramer className="text-zinc-800 dark:text-zinc-200" />,
+  },
+  {
+    name: "Mantine UI",
+    category: "frontend",
+    context: "Quvor · 40+ reusable components for ShoppingEventVIP",
+    icon: <SiMantine className="text-blue-500" />,
+  },
+  {
+    name: "Performance Optimization",
+    category: "frontend",
+    context: "60% page-load reduction at Quvor · Core Web Vitals",
+    icon: <FaTachometerAlt className="text-emerald-600" />,
+  },
+
+  // GenAI
+  {
+    name: "OpenAI / Gemini / Llama",
+    category: "genai",
+    context: "Groq/Llama, Gemini & OpenRouter multi-provider fallback",
+    icon: <FaBrain className="text-emerald-600 dark:text-emerald-400" />,
+  },
+  {
+    name: "Multi-Model AI Orchestration",
+    category: "genai",
+    context: "Provider fallback, timeouts & prompt-injection defenses",
+    icon: <FaRobot className="text-blue-600" />,
+  },
+  {
+    name: "Agent-Style Workflows & Scorecards",
+    category: "genai",
+    context: "8,177+ DSA/System Design/LLD problems & evaluation rubrics",
+    icon: <FaProjectDiagram className="text-indigo-600" />,
+  },
+  {
+    name: "Streaming Responses & Slack Block Kit",
+    category: "genai",
+    context: "Real-time SSE token streams · Ekai Slack assistant",
+    icon: <FaServer className="text-sky-600" />,
+  },
+
+  // Backend / Data
+  {
+    name: "Node.js & Express 5",
+    category: "backend",
+    context: "One Point Interview AI · Ekai · Rate Limiter",
+    icon: <FaNodeJs className="text-green-600" />,
+  },
+  {
+    name: "NestJS",
+    category: "backend",
+    context: "Zylo ERP · Resource, Catalog, Scheduling, Orders & Audit",
+    icon: <SiNestjs className="text-rose-600" />,
+  },
+  {
+    name: "PostgreSQL & Prisma",
+    category: "backend",
+    context: "Pessimistic locking, 15-min reservations & 8-state orders",
+    icon: <SiPostgresql className="text-blue-700" />,
+  },
+  {
+    name: "Prisma ORM",
+    category: "backend",
+    context: "Type-safe schema migrations & transactional ERP workflows",
+    icon: <SiPrisma className="text-slate-800 dark:text-slate-200" />,
+  },
+  {
+    name: "Redis",
+    category: "backend",
+    context: "40% API latency cut at 10k+ users · 60% faster search",
+    icon: <SiRedis className="text-red-600" />,
+  },
+  {
+    name: "MongoDB",
+    category: "backend",
+    context: "Property Listing System · 15+ compound search filters",
+    icon: <SiMongodb className="text-green-600" />,
+  },
+  {
+    name: "Firebase Auth & Firestore",
+    category: "backend",
+    context: "Protected routes, App Check, security rules & sessions",
+    icon: <SiFirebase className="text-amber-500" />,
+  },
+  {
+    name: "OAuth 2.0, JWT & API Security",
+    category: "backend",
+    context: "Helmet, CORS, per-user rate limiting & Stripe idempotency",
+    icon: <FaLock className="text-teal-600" />,
+  },
+
+  // Cloud / Quality
+  {
+    name: "Amazon Web Services",
+    category: "cloud",
+    context: "AWS Amplify, cloud compute, encrypted storage, CDN & SSL",
+    icon: <FaAws className="text-orange-500" />,
+  },
+  {
+    name: "CI/CD & GitHub Actions",
+    category: "cloud",
+    context: "Automated build, test & zero-downtime cloud deployments",
+    icon: <SiGithubactions className="text-blue-600" />,
+  },
+  {
+    name: "Docker",
+    category: "cloud",
+    context: "Containerized local & staging microservice environments",
+    icon: <FaDocker className="text-sky-500" />,
+  },
+  {
+    name: "Jest & Supertest",
+    category: "cloud",
+    context: "Automated integration & security test suites for APIs",
+    icon: <SiJest className="text-rose-700" />,
+  },
+  {
+    name: "Postman & Swagger",
+    category: "cloud",
+    context: "OpenAPI specifications & automated API contract testing",
+    icon: <SiPostman className="text-orange-600" />,
+  },
+  {
+    name: "Git, GitHub & CDN/DNS/SSL",
+    category: "cloud",
+    context: "Production domain management, edge caching & version control",
+    icon: <FaGithub className="text-zinc-900 dark:text-white" />,
+  },
+  {
+    name: "Express.js REST Architecture",
+    category: "backend",
+    context: "Idempotent webhooks, middleware pipelines & rate limiting",
+    icon: <SiExpress className="text-zinc-700 dark:text-zinc-300" />,
+  },
+  {
+    name: "OpenAPI / Swagger Docs",
+    category: "cloud",
+    context: "Self-documenting REST schemas & developer onboarding",
+    icon: <SiSwagger className="text-emerald-600" />,
+  },
 ];

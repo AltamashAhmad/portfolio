@@ -11,21 +11,20 @@ module.exports = {
         primary: {
           DEFAULT: '#2563EB',
           dark: '#1D4ED8',
+          light: '#60A5FA',
         },
         secondary: {
-          DEFAULT: '#3B82F6',
-        },
-        accent: {
-          teal: '#0D9488',
-          purple: '#7C3AED',
+          DEFAULT: '#4F46E5',
+          dark: '#4338CA',
+          light: '#818CF8',
         },
       },
       fontFamily: {
-        sans: ['DM Sans', 'sans-serif'],
-        heading: ['Inter', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
     },
   },
   plugins: [],
-}
-
+};

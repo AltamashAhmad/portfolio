@@ -1,66 +1,154 @@
+export const profileSummary = {
+  name: "Altamash Ahmad",
+  title: "Full-Stack Software Engineer – Enterprise GenAI & Frontend",
+  location: "Abu Dhabi, UAE",
+  relocation: "Open to Remote Opportunities",
+  email: "altamashahmadajaz2@gmail.com",
+  phone: "+971-568408658",
+  linkedin: "https://www.linkedin.com/in/altamash9648/",
+  github: "https://github.com/AltamashAhmad",
+  portfolio: "https://altamashahmad.com",
+  summary:
+    "Frontend-focused Full-Stack Engineer with 3+ years shipping customer-facing products using Next.js, React, TypeScript, Tailwind CSS, Node.js, PostgreSQL, and Amazon Web Services. Built interactive multi-model AI applications, a Slack-native enterprise assistant, production ERP workflows, and high-performance European e-commerce experiences. Combines product-minded UI engineering with API integration, authentication, cloud delivery, security, and measurable performance optimization.",
+};
+
 export const education = [
   {
     degree: "B.Tech, Electrical Engineering",
-    institution: "Jamia Millia Islamia (NewDelhi), India",
-    year: "2020-2024",
-    score: "8.71/10.0 CGPA",
-  }
+    institution: "Jamia Millia Islamia",
+    location: "New Delhi, India",
+    year: "2020–2024",
+    score: "GPA: 8.71/10",
+    highlights: [
+      "SOLID Principles (Scaler)",
+      "Oracle Java Foundations",
+      "Hands-On SQL",
+      "500+ DSA problems solved, 300+ on LeetCode",
+    ],
+  },
+];
+
+export const certifications = [
+  {
+    title: "SOLID Principles & Low-Level Design",
+    issuer: "Scaler",
+    focus: "Object-oriented architecture, modular design patterns, and maintainable enterprise codebases",
+  },
+  {
+    title: "Oracle Java Foundations",
+    issuer: "Oracle",
+    focus: "Core Java, data structures, concurrency fundamentals, and JVM memory model",
+  },
+  {
+    title: "Hands-On SQL & Relational Modeling",
+    issuer: "Technical Certification",
+    focus: "Query optimization, indexing strategies, transactional isolation, and pessimistic locking",
+  },
+  {
+    title: "500+ Data Structures & Algorithms",
+    issuer: "LeetCode (300+) & Competitive Platforms",
+    focus: "Graph algorithms, dynamic programming, trees, concurrency, and system design trade-offs",
+  },
 ];
 
 export const experience = [
   {
+    id: "zylo",
     role: "Full Stack Software Developer",
-    company: "Zylo",
-    startDate: new Date(2025, 8, 1), // September 2025
+    company: "Zylo (formerly Kimbo)",
+    location: "Abu Dhabi, UAE",
+    workMode: "On-site · Abu Dhabi, UAE",
+    domain: "fullstack",
+    liveUrl: "https://zylosmart.com",
+    startDate: new Date(2025, 8, 1), // Sep 2025
     endDate: null, // Present
-    points: [
-      "Co-architected ERP using NestJS and PostgreSQL (Prisma) with Resource, Catalog, Scheduling, Orders, and Audit modules",
-      "Engineered a consecutive-window scheduling algorithm with PostgreSQL pessimistic locking and 15-minute TTL soft reservations to prevent race conditions across concurrent bookings",
-      "Integrated external Aldar APIs for real-time synchronization of installation and order status within the ERP ecosystem",
-      "Implemented an 8-state Order State Machine (DRAFT → CONFIRMED → COMPLETED) with backend-enforced transitions, price snapshots frozen at payment confirmation, and an immutable AuditLog for every status change",
-      "Architected and launched zylosmart.com from scratch using Next.js 14 and Tailwind CSS, delivering 15+ pages across 10 smart home solution categories with full production deployment (DNS, SSL, CDN)"
+    summary:
+      "Leading storefront architecture on zylosmart.com and co-architecting the multi-domain customer & operations ERP powering scheduling, payments, and partner fulfillment.",
+    metrics: [
+      { value: "15+ Pages", label: "Across 10 smart-home categories" },
+      { value: "15-Min Lock", label: "Zero booking race conditions" },
+      { value: "8-State Flow", label: "Immutable order audit history" },
     ],
-    technologies: ["NestJS", "PostgreSQL", "Prisma", "Next.js", "Tailwind CSS", "REST APIs", "State Machine"]
+    points: [
+      "Architected and shipped zylosmart.com from concept to production using Next.js, TypeScript, Tailwind CSS, and Framer Motion; delivered 15+ responsive pages across 10 product categories with DNS, SSL, CDN, and CI/CD",
+      "Co-architected a customer and operations ERP using NestJS, PostgreSQL, and Prisma across Resource, Catalog, Scheduling, Orders, and Audit domains",
+      "Built high-concurrency scheduling with pessimistic locking and 15-minute reservations, eliminating booking race conditions; implemented an 8-state order workflow with immutable audit history",
+      "Integrated Aldar partner APIs and Stripe payment events with idempotent processing, retries, and financial price snapshots for reliable production workflows",
+    ],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "NestJS",
+      "PostgreSQL",
+      "Prisma ORM",
+      "Stripe",
+      "Aldar APIs",
+      "CI/CD",
+    ],
   },
   {
+    id: "ekai",
     role: "Full Stack Software Developer",
     company: "Ekai",
-    startDate: new Date(2024, 5, 1), // June 2024
-    endDate: new Date(2025, 7, 1), // August 2025
-    points: [
-      "Built Ekai, a Slack LLM bot integrating OpenAI API for contextual chat, document-based training, user-level privacy controls",
-      "Built backend/frontend with Node and Block Kit Builder for file upload and user actions, enabling smooth interaction",
-      "Added privacy control, letting users train Ekai for personal or team use, improving data privacy and collaboration",
-      "Formatted AI responses into Slack markdown for clean display of code, links, and text, improving message clarity and UX",
-      "Implemented OAuth + JWT authentication, encrypted storage, and CI/CD pipelines with GitHub Actions + AWS",
-      "Integrated Drive & Calendar APIs for folder training, auto-ingestion, and meeting-based access with Slack notifications"
+    location: "Remote",
+    workMode: "Remote",
+    domain: "genai",
+    liveUrl: null,
+    startDate: new Date(2024, 5, 1), // Jun 2024
+    endDate: new Date(2025, 7, 1), // Aug 2025
+    summary:
+      "Built a Slack-native enterprise AI assistant integrating OpenAI, interactive Block Kit workflows, and Google Workspace document ingestion with strict user and team privacy isolation.",
+    metrics: [
+      { value: "Slack-Native", label: "Interactive Block Kit workflows" },
+      { value: "Multi-Tenant", label: "User & team privacy isolation" },
+      { value: "AWS CI/CD", label: "Automated GitHub Actions delivery" },
     ],
-    technologies: ["Node.js", "OpenAI API", "Slack API", "JWT", "OAuth", "AWS", "GitHub Actions", "CI/CD"]
+    points: [
+      "Built a Slack-native enterprise AI assistant integrating OpenAI for contextual conversations, document training, and user/team privacy isolation",
+      "Developed interactive Slack Block Kit workflows for file uploads and actions; rendered structured AI output including code, links, callouts, and file references",
+      "Integrated Google Drive/Calendar APIs, OAuth/JWT authentication, encrypted storage, and GitHub Actions deployment to Amazon Web Services",
+    ],
+    technologies: [
+      "Node.js",
+      "OpenAI",
+      "Slack Block Kit",
+      "Google Drive & Calendar APIs",
+      "OAuth 2.0",
+      "JWT",
+      "Amazon Web Services",
+      "GitHub Actions",
+    ],
   },
   {
+    id: "quvor",
     role: "Software Developer Intern",
     company: "Quvor",
-    startDate: new Date(2023, 6, 1), // July 2023
-    endDate: new Date(2024, 2, 1), // March 2024
-    points: [
-      "Developed an e-commerce platform for ShoppingEventVIP (shoppingeventvip.be/en) using React Router v7 and Mantine UI",
-      "Engineered high-converting landing pages with Directus CMS integration, featuring dynamic hero sections, testimonial carousels, partner brand showcases, and tiered pricing plans",
-      "Built 40+ reusable Mantine-first components and optimized frontend performance, reducing page load times by 60%",
-      "Implemented Redis caching layer, cutting API response times by 40% and scaling to support 10,000+ concurrent users",
-      "Implemented (i18n) with multilingual routing (EN/FR/NL) and CMS-based translated content for global reach"
+    location: "Remote, European product team",
+    workMode: "Remote · European Product Team",
+    domain: "frontend",
+    liveUrl: "https://shoppingeventvip.be/en",
+    startDate: new Date(2023, 6, 1), // Jul 2023
+    endDate: new Date(2024, 2, 1), // Mar 2024
+    summary:
+      "Engineered high-performance European luxury e-commerce experiences for ShoppingEventVIP with React, Mantine UI, Directus CMS, multilingual routing, and Redis caching.",
+    metrics: [
+      { value: "-60% Load", label: "Page-load time reduction" },
+      { value: "-40% Latency", label: "API latency via Redis caching" },
+      { value: "10,000+ Users", label: "Concurrent user scalability" },
     ],
-    technologies: ["React Router v7", "Mantine UI", "Directus CMS", "Redis", "i18n"]
-  },
-  {
-    role: "Software Developer Intern",
-    company: "Kalvium",
-    startDate: new Date(2022, 11, 1), // December 2022
-    endDate: new Date(2023, 2, 1), // March 2023
     points: [
-      "Developed LiveBook, an interactive learning platform integrating theory, videos, and assessments for student engagement",
-      "Built RESTful APIs for content management and integrated YouTube API for in-app video streaming",
-      "Created comprehensive Postman test suites improving system reliability and developer onboarding efficiency"
+      "Built polished React/Mantine commerce experiences and 40+ reusable components for ShoppingEventVIP, reducing page-load time by 60%",
+      "Shipped Directus-powered landing pages and multilingual EN/FR/NL routing; added Redis caching that cut API latency by 40% at 10,000+ concurrent users",
     ],
-    technologies: ["React.js", "Node.js", "YouTube API", "RESTful APIs", "Postman"]
+    technologies: [
+      "React",
+      "Mantine UI",
+      "Directus CMS",
+      "Redis",
+      "Multilingual i18n (EN/FR/NL)",
+      "Performance Optimization",
+    ],
   },
 ];

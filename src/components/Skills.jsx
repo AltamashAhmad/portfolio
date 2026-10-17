@@ -1,124 +1,108 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { categories, coreSkillNames, skillsData } from '../data/skillsData';
 
 function Skills() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [showAllSkills, setShowAllSkills] = useState(false);
-  
 
-  
-  // Filter skills based on category
-  const categoryFilteredSkills = activeCategory === 'all' 
-    ? skillsData 
-    : skillsData.filter(skill => skill.category === activeCategory);
-  
-  // Only apply "core skills only" filter when viewing ALL skills.
-  // When a specific category is selected, always show every skill in that category.
-  const filteredSkills = (activeCategory === 'all' && !showAllSkills)
-    ? categoryFilteredSkills.filter(skill => coreSkillNames.includes(skill.name))
-    : categoryFilteredSkills;
-  
+  const filteredSkills =
+    activeCategory === 'all'
+      ? skillsData
+      : skillsData.filter((skill) => skill.category === activeCategory);
+
+  const displayedSkills =
+    activeCategory === 'all' && !showAllSkills
+      ? filteredSkills.filter((skill) => coreSkillNames.includes(skill.name))
+      : filteredSkills;
+
+  const hiddenCount = Math.max(0, skillsData.length - displayedSkills.length);
 
   return (
-    <section id="skills" className="py-20 bg-gray-50 dark:bg-gray-800 transition-colors duration-200">
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-10"
-        >
-          <h2 className="text-3xl font-heading font-bold mb-2 text-gray-900 dark:text-white">Technical Skills</h2>
-          <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            A comprehensive overview of my technical expertise and proficiency levels across various technologies and domains.
-          </p>
-        </motion.div>
-        
-        {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
-          {categories.map((category) => (
-            <button
-              key={category.id}
-              onClick={() => setActiveCategory(category.id)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                activeCategory === category.id
-                  ? 'bg-primary text-white shadow-md'
-                  : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600 border border-gray-200 dark:border-gray-600'
-              }`}
-            >
-              {category.name}
-            </button>
-          ))}
+    <section
+      id="skills"
+      className="py-16 sm:py-20 bg-slate-50 dark:bg-[#0E1422] border-b border-slate-200 dark:border-slate-800/80 transition-colors duration-200"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header + Category Filter Tabs */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              Engineering Capabilities
+            </span>
+            <h2 className="mt-1 text-3xl sm:text-4xl font-heading font-bold text-slate-900 dark:text-white">
+              Technical Skills
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
+              Production stack across Frontend Architecture, Enterprise GenAI,
+              Backend &amp; Data, and Cloud Delivery.
+            </p>
+          </div>
+
+          {/* Category Filter Buttons */}
+          <div className="flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                onClick={() => setActiveCategory(category.id)}
+                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                  activeCategory === category.id
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {category.name}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Skills Grid - Mobile: 2 per row, Desktop: 3-4 per row */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 max-w-7xl mx-auto">
-          <AnimatePresence mode="popLayout">
-          {filteredSkills.map((skill, index) => (
+        {/* Skills Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {displayedSkills.map((skill, index) => (
             <motion.div
               key={skill.name}
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.3, delay: Math.min(index * 0.03, 0.3) }}
-              whileHover={{ y: -5, scale: 1.03, transition: { duration: 0.2 } }}
-              className="group relative flex flex-col items-center justify-center bg-white dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-sm hover:shadow-xl p-5 sm:p-6 transition-all border border-gray-100 dark:border-gray-700/50 overflow-hidden"
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.25, delay: index * 0.02 }}
+              className="rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 flex items-start gap-3.5 shadow-sm hover:border-blue-500/50 transition-colors"
             >
-              {/* Background glowing effect on hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              
-              <div className="relative z-10 flex flex-col items-center gap-3">
-                <div className="text-4xl sm:text-5xl p-3 sm:p-4 rounded-2xl bg-gray-50 dark:bg-gray-700/50 group-hover:scale-110 transition-transform duration-300 ease-out shadow-sm dark:shadow-none">
-                  {skill.icon}
-                </div>
-                <div className="text-center">
-                  <h3 className="text-base sm:text-lg font-bold text-gray-800 dark:text-gray-100">{skill.name}</h3>
-                </div>
+              <div className="text-2xl p-2.5 rounded-lg bg-slate-50 dark:bg-[#0B0F19] border border-slate-200/70 dark:border-slate-800 shrink-0">
+                {skill.icon}
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-sm font-heading font-bold text-slate-900 dark:text-white truncate">
+                  {skill.name}
+                </h3>
+                {skill.context && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                    {skill.context}
+                  </p>
+                )}
               </div>
             </motion.div>
           ))}
-          </AnimatePresence>
         </div>
 
-        {/* Show More/Less Toggle */}
+        {/* Show All / Show Less Button */}
         {activeCategory === 'all' && (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex justify-center mt-8"
-          >
+          <div className="flex justify-center mt-10">
             <button
-              onClick={() => {
-                if (showAllSkills) {
-                  document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
-                }
-                setShowAllSkills(!showAllSkills);
-              }}
-              className="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full font-medium transition-all duration-300 hover:shadow-lg flex items-center gap-2"
+              onClick={() => setShowAllSkills(!showAllSkills)}
+              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-colors"
             >
-              {showAllSkills ? (
-                <>
-                  Show Core Skills Only
-                  <svg className="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-                  </svg>
-                </>
-              ) : (
-                <>
-                  View All Skills ({skillsData.length - filteredSkills.length} more)
-                  <svg className="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </>
-              )}
+              <span>
+                {showAllSkills
+                  ? 'Show Core Skills Only (12)'
+                  : `Show All Skills (+${hiddenCount} More)`}
+              </span>
             </button>
-          </motion.div>
+          </div>
         )}
       </div>
     </section>
   );
 }
 
-export default Skills; 
+export default Skills;

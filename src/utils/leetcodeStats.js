@@ -26,7 +26,9 @@ const getCachedStats = () => {
 const cacheStats = (stats) => {
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify(stats));
-  } catch {}
+  } catch {
+    // Ignore storage quota or private browsing errors
+  }
 };
 
 const fetchFromAPI = async (username) => {
