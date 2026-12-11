@@ -52,7 +52,7 @@ function HeroScene({ dark = true }) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-    camera.position.set(0, 0, 7.4);
+    camera.position.set(0, 0, 8.4);
 
     const globe = new THREE.Group();
     scene.add(globe);
@@ -65,9 +65,9 @@ function HeroScene({ dark = true }) {
     const count = small ? 1100 : 2200;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
-    const blue = new THREE.Color(dark ? '#60a5fa' : '#2563eb');
-    const violet = new THREE.Color(dark ? '#a78bfa' : '#7c3aed');
-    const cyan = new THREE.Color(dark ? '#22d3ee' : '#0891b2');
+    const lime = new THREE.Color(dark ? '#bef264' : '#4d7c0f');
+    const emerald = new THREE.Color(dark ? '#34d399' : '#047857');
+    const teal = new THREE.Color(dark ? '#2dd4bf' : '#0f766e');
     const golden = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < count; i += 1) {
       const y = 1 - (i / (count - 1)) * 2;
@@ -75,7 +75,7 @@ function HeroScene({ dark = true }) {
       const theta = golden * i;
       positions.set([Math.cos(theta) * ring * radius, y * radius, Math.sin(theta) * ring * radius], i * 3);
       const t = (y + 1) / 2;
-      const c = t < 0.5 ? blue.clone().lerp(violet, t * 2) : violet.clone().lerp(cyan, (t - 0.5) * 2);
+      const c = t < 0.5 ? lime.clone().lerp(emerald, t * 2) : emerald.clone().lerp(teal, (t - 0.5) * 2);
       colors.set([c.r, c.g, c.b], i * 3);
     }
     const sphereGeometry = new THREE.BufferGeometry();
@@ -98,14 +98,14 @@ function HeroScene({ dark = true }) {
     // 2. Wireframe core.
     const core = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.15, 1)),
-      new THREE.LineBasicMaterial({ color: dark ? 0x818cf8 : 0x6366f1, transparent: true, opacity: dark ? 0.35 : 0.45 })
+      new THREE.LineBasicMaterial({ color: dark ? 0x34d399 : 0x047857, transparent: true, opacity: dark ? 0.35 : 0.45 })
     );
     globe.add(core);
 
     // 3. Arcs between random points, each with a travelling "request".
     const arcCount = small ? 10 : 18;
     const arcMaterial = new THREE.LineBasicMaterial({
-      color: dark ? 0x60a5fa : 0x2563eb,
+      color: dark ? 0xa3e635 : 0x4d7c0f,
       transparent: true,
       opacity: dark ? 0.4 : 0.45,
       blending,
@@ -130,7 +130,7 @@ function HeroScene({ dark = true }) {
         new THREE.PointsMaterial({
           size: 0.16,
           map: dot,
-          color: dark ? 0xffffff : 0x4f46e5,
+          color: dark ? 0xecfccb : 0x047857,
           transparent: true,
           depthWrite: false,
           blending,
@@ -140,7 +140,7 @@ function HeroScene({ dark = true }) {
 
     // 4. Two tilted orbit rings.
     const ringMaterial = new THREE.MeshBasicMaterial({
-      color: dark ? 0x8b5cf6 : 0x7c3aed,
+      color: dark ? 0x2dd4bf : 0x0f766e,
       transparent: true,
       opacity: dark ? 0.35 : 0.3,
     });

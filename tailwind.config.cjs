@@ -11,6 +11,12 @@ module.exports = {
           800: '#0C0F1A',
           700: '#121624',
         },
+        // Accent palette: values are set per theme in src/index.css (--acc, --acc-2, --acc-3)
+        acc: {
+          DEFAULT: 'rgb(var(--acc) / <alpha-value>)',
+          2: 'rgb(var(--acc-2) / <alpha-value>)',
+          3: 'rgb(var(--acc-3) / <alpha-value>)',
+        },
         primary: {
           DEFAULT: '#3B82F6',
           dark: '#2563EB',

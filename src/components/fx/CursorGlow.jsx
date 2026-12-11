@@ -36,7 +36,7 @@ function CursorGlow() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-0 h-[600px] w-[600px] rounded-full opacity-0 transition-opacity duration-700 [background:radial-gradient(circle,rgba(99,102,241,0.10),transparent_60%)] dark:[background:radial-gradient(circle,rgba(99,102,241,0.13),transparent_60%)]"
+      className="pointer-events-none fixed left-0 top-0 z-0 h-[600px] w-[600px] rounded-full opacity-0 transition-opacity duration-700 [background:radial-gradient(circle,rgb(var(--acc)/0.10),transparent_60%)] dark:[background:radial-gradient(circle,rgb(var(--acc)/0.13),transparent_60%)]"
     />
   );
 }

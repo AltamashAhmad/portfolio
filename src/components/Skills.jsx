@@ -32,13 +32,13 @@ function Skills() {
               key={category.id}
               onClick={() => setActiveCategory(category.id)}
               className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                activeCategory === category.id ? 'text-white' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                activeCategory === category.id ? 'text-slate-950' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
               {activeCategory === category.id && (
                 <motion.span
                   layoutId="skill-tab"
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 shadow-[0_6px_20px_-6px_rgba(99,102,241,0.8)]"
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-lime-300 to-emerald-400 shadow-[0_6px_20px_-6px_rgba(52,211,153,0.7)]"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                 />
               )}

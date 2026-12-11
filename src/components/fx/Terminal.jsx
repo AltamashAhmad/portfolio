@@ -65,7 +65,7 @@ function Prompt({ children }) {
   return (
     <div className="flex gap-2">
       <span className="text-emerald-400">➜</span>
-      <span className="text-sky-400">api-security-lab</span>
+      <span className="text-teal-300">api-security-lab</span>
       <span className="text-slate-100">{children}</span>
     </div>
   );
@@ -80,7 +80,7 @@ function Terminal() {
   return (
     <div
       ref={ref}
-      className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0A0D16]/95 font-mono text-[11px] leading-relaxed text-slate-300 shadow-[0_30px_80px_-30px_rgba(59,130,246,0.45)] sm:text-xs"
+      className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0A0D16]/95 font-mono text-[11px] leading-relaxed text-slate-300 shadow-[0_30px_80px_-30px_rgba(52,211,153,0.3)] sm:text-xs"
     >
       <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-2.5">
         <div className="flex items-center gap-1.5">

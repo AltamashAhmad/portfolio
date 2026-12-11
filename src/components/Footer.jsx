@@ -26,7 +26,7 @@ function Footer() {
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">Have a role in mind?</p>
             <a
               href={`mailto:${profileSummary.email}`}
-              className="mt-3 block break-all text-2xl font-semibold text-slate-900 transition-colors hover:text-blue-600 dark:text-white dark:hover:text-blue-300 sm:text-3xl"
+              className="mt-3 block break-all text-2xl font-semibold text-slate-900 transition-colors hover:text-acc dark:text-white sm:text-3xl"
             >
               {profileSummary.email}
             </a>
@@ -58,7 +58,7 @@ function Footer() {
                 target={href.startsWith('mailto') ? undefined : '_blank'}
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:border-blue-400 hover:text-blue-600 dark:border-white/10 dark:text-slate-400 dark:hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:border-acc hover:text-acc dark:border-white/10 dark:text-slate-400 dark:hover:text-white"
               >
                 <Icon className="text-sm" />
               </a>

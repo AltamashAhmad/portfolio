@@ -14,10 +14,10 @@ const TYPE_LABEL = {
 };
 
 const TYPE_STYLE = {
-  security: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300',
-  genai: 'border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-300',
-  fullstack: 'border-blue-500/30 bg-blue-500/10 text-blue-600 dark:text-blue-300',
-  backend: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300',
+  security: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+  genai: 'border-fuchsia-500/30 bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300',
+  fullstack: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300',
+  backend: 'border-orange-500/30 bg-orange-500/10 text-orange-700 dark:text-orange-300',
 };
 
 // forwardRef lets AnimatePresence measure the card when the filter removes it.
@@ -42,7 +42,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, index }, ref) {
               flip ? 'lg:order-2 lg:border-l' : 'lg:border-r'
             } border-b lg:border-b-0`}
           >
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-500/10 via-violet-500/10 to-cyan-400/10 opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-acc/10 via-acc-2/10 to-acc-3/10 opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
             <div className="bg-grid pointer-events-none absolute inset-0 opacity-50" />
             <TiltCard className="relative w-full">
               <div className="overflow-hidden rounded-xl border border-slate-900/10 bg-slate-950 shadow-[0_25px_60px_-20px_rgba(15,23,42,0.6)] dark:border-white/10">
@@ -82,7 +82,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, index }, ref) {
             <ul className="mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
               {project.highlights.map((highlight, i) => (
                 <li key={i} className="flex gap-3 leading-relaxed">
-                  <FaArrowRight className="mt-1.5 shrink-0 text-[10px] text-blue-500" />
+                  <FaArrowRight className="mt-1.5 shrink-0 text-[10px] text-acc" />
                   <span>{highlight}</span>
                 </li>
               ))}
@@ -135,13 +135,13 @@ function Projects() {
                 key={value}
                 onClick={() => setFilter(value)}
                 className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                  filter === value ? 'text-white' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  filter === value ? 'text-slate-950' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
                 {filter === value && (
                   <motion.span
                     layoutId="project-filter"
-                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 shadow-[0_6px_20px_-6px_rgba(99,102,241,0.8)]"
+                    className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-lime-300 to-emerald-400 shadow-[0_6px_20px_-6px_rgba(52,211,153,0.7)]"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}

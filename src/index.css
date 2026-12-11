@@ -3,6 +3,18 @@
 @tailwind utilities;
 
 @layer base {
+  /* Accent palette ("signal green"). Change these three lines to re-colour the whole site. */
+  :root {
+    --acc: 4 120 87; /* emerald-700 */
+    --acc-2: 77 124 15; /* lime-700 */
+    --acc-3: 15 118 110; /* teal-700 */
+  }
+  .dark {
+    --acc: 52 211 153; /* emerald-400 */
+    --acc-2: 190 242 100; /* lime-300 */
+    --acc-3: 45 212 191; /* teal-400 */
+  }
+
   html {
     font-family: 'Geist', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
@@ -23,7 +35,7 @@
   }
 
   ::selection {
-    @apply bg-blue-500/30 text-slate-900 dark:text-white;
+    @apply bg-acc/25 text-slate-900 dark:text-white;
   }
 
   section {
@@ -31,7 +43,7 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-blue-500/70 ring-offset-2 ring-offset-slate-50 dark:ring-offset-ink;
+    @apply outline-none ring-2 ring-acc/70 ring-offset-2 ring-offset-slate-50 dark:ring-offset-ink;
   }
 }
 
@@ -43,12 +55,12 @@
 
   /* Blue -> violet -> cyan text */
   .text-gradient {
-    @apply bg-gradient-to-r from-blue-600 via-violet-600 to-cyan-500 bg-clip-text text-transparent dark:from-blue-400 dark:via-violet-400 dark:to-cyan-300;
+    @apply bg-gradient-to-r from-acc-2 via-acc to-acc-3 bg-clip-text text-transparent;
   }
 
   /* Small mono label above each section title */
   .eyebrow {
-    @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400;
+    @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-acc;
   }
   .eyebrow::before {
     content: '';
@@ -60,7 +72,7 @@
   }
 
   .btn-primary {
-    @apply relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-blue-600 via-violet-600 to-blue-600 bg-[length:200%_100%] px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_40px_-10px_rgba(99,102,241,0.7)] transition-all duration-500 hover:bg-[position:100%_0] hover:shadow-[0_10px_50px_-8px_rgba(99,102,241,0.9)];
+    @apply relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-lime-300 via-emerald-400 to-lime-300 bg-[length:200%_100%] px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_10px_40px_-12px_rgba(132,204,22,0.7)] transition-all duration-500 hover:bg-[position:100%_0] hover:shadow-[0_10px_50px_-8px_rgba(52,211,153,0.8)];
   }
 
   .btn-ghost {
@@ -102,7 +114,7 @@
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(129 140 248 / 0.7), transparent 45%);
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(var(--acc) / 0.65), transparent 45%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -116,7 +128,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(500px circle at var(--x, 50%) var(--y, 50%), rgb(99 102 241 / 0.09), transparent 45%);
+  background: radial-gradient(500px circle at var(--x, 50%) var(--y, 50%), rgb(var(--acc) / 0.08), transparent 45%);
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;

@@ -125,9 +125,9 @@ function Home() {
     <section id="home" className="relative overflow-hidden pt-24 sm:pt-28">
       {/* Drifting colour glows */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-40 top-10 h-[420px] w-[420px] animate-aurora rounded-full bg-blue-500/20 blur-[110px] dark:bg-blue-600/25" />
-        <div className="absolute right-[-12%] top-24 h-[520px] w-[520px] animate-aurora rounded-full bg-violet-500/20 blur-[120px] [animation-delay:-6s] dark:bg-violet-600/20" />
-        <div className="absolute left-1/3 top-[50%] h-[320px] w-[320px] animate-aurora rounded-full bg-cyan-400/10 blur-[100px] [animation-delay:-12s]" />
+        <div className="absolute -left-40 top-10 h-[420px] w-[420px] animate-aurora rounded-full bg-acc/20 blur-[110px]" />
+        <div className="absolute right-[-12%] top-24 h-[520px] w-[520px] animate-aurora rounded-full bg-acc-2/20 blur-[120px] [animation-delay:-6s]" />
+        <div className="absolute left-1/3 top-[50%] h-[320px] w-[320px] animate-aurora rounded-full bg-acc-3/10 blur-[100px] [animation-delay:-12s]" />
       </div>
 
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
@@ -155,7 +155,7 @@ function Home() {
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: 0.9, duration: 0.6, ease: EASE }}
-                  className="mb-[0.22em] h-3 w-3 rounded-full bg-gradient-to-br from-blue-500 to-violet-500 shadow-[0_0_20px_rgba(99,102,241,0.9)] sm:h-4 sm:w-4"
+                  className="mb-[0.22em] h-3 w-3 rounded-full bg-gradient-to-br from-acc to-acc-2 shadow-[0_0_20px_rgb(var(--acc)/0.9)] sm:h-4 sm:w-4"
                 />
               </span>
             </h1>
@@ -197,7 +197,7 @@ function Home() {
                   target={href.startsWith('mailto') ? undefined : '_blank'}
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="group flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white/60 text-slate-600 transition-all hover:-translate-y-0.5 hover:border-blue-400 hover:text-blue-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:border-blue-400/60 dark:hover:text-white"
+                  className="group flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white/60 text-slate-600 transition-all hover:-translate-y-0.5 hover:border-acc hover:text-acc dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:text-white"
                 >
                   <Icon className="text-[15px]" />
                 </a>
@@ -215,7 +215,7 @@ function Home() {
             transition={{ duration: 1.4, delay: 0.3, ease: EASE }}
             className="relative order-1 mx-auto h-[320px] w-full max-w-[560px] sm:h-[420px] lg:order-2 lg:col-span-5 lg:h-[560px]"
           >
-            <div className="absolute inset-[18%] rounded-full bg-gradient-to-br from-blue-500/30 via-violet-500/25 to-cyan-400/20 blur-3xl" />
+            <div className="absolute inset-[18%] rounded-full bg-gradient-to-br from-acc/30 via-acc-2/25 to-acc-3/20 blur-3xl" />
             <Suspense fallback={null}>
               <HeroScene key={isDark ? 'dark' : 'light'} dark={isDark} />
             </Suspense>
@@ -231,7 +231,7 @@ function Home() {
               <span className="font-mono text-slate-700 dark:text-slate-200">26 / 26 tests passing</span>
             </FloatingBadge>
             <FloatingBadge delay={2} className="bottom-[2%] left-[6%] hidden lg:flex">
-              <FaBriefcase className="text-blue-500" />
+              <FaBriefcase className="text-acc" />
               <span className="text-slate-700 dark:text-slate-200">
                 Currently <strong className="font-semibold">@ Zylo</strong>
               </span>
@@ -252,7 +252,7 @@ function Home() {
             <SpotlightCard className="glass col-span-2 rounded-2xl p-5">
               <div className="flex items-center gap-4">
                 <div className="relative shrink-0">
-                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-blue-500 via-violet-500 to-cyan-400 opacity-70 blur-sm" />
+                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-acc via-acc-2 to-acc-3 opacity-70 blur-sm" />
                   <img
                     src="/profile.jpg"
                     alt="Altamash Ahmad"

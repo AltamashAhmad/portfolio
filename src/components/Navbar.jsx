@@ -53,7 +53,7 @@ function Navbar() {
         }`}
       >
         <button onClick={() => scrollToSection('#home')} className="group flex shrink-0 items-center gap-2.5 rounded-full text-left">
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 via-violet-500 to-cyan-400 text-[13px] font-bold text-white shadow-[0_0_24px_-4px_rgba(99,102,241,0.8)]">
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-lime-300 via-emerald-400 to-teal-400 text-[13px] font-bold text-slate-950 shadow-[0_0_24px_-4px_rgba(52,211,153,0.7)]">
             AA
           </span>
           <span className="hidden leading-tight sm:block">

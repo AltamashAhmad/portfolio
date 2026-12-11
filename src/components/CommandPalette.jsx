@@ -193,11 +193,11 @@ function CommandPalette() {
                         onClick={() => runCommand(command)}
                         className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
                           i === active
-                            ? 'bg-blue-600 text-white'
+                            ? 'bg-acc/15 text-slate-900 ring-1 ring-inset ring-acc/30 dark:text-white'
                             : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/5'
                         }`}
                       >
-                        <Icon className={`text-sm ${i === active ? 'text-white' : 'text-slate-400'}`} />
+                        <Icon className={`text-sm ${i === active ? 'text-acc' : 'text-slate-400'}`} />
                         <span className="flex-1">{command.label}</span>
                         {i === active && <FaArrowRight className="text-[11px]" />}
                       </button>

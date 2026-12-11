@@ -19,7 +19,7 @@ function ThemeToggle() {
           exit={{ y: -14, opacity: 0, rotate: 60 }}
           transition={{ duration: 0.25 }}
         >
-          {isDark ? <FaMoon className="text-[13px] text-blue-300" /> : <FaSun className="text-sm text-amber-500" />}
+          {isDark ? <FaMoon className="text-[13px] text-acc" /> : <FaSun className="text-sm text-amber-500" />}
         </motion.span>
       </AnimatePresence>
     </button>

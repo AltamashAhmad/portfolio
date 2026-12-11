@@ -7,7 +7,7 @@ import Reveal from '../components/fx/Reveal';
 import SpotlightCard from '../components/fx/SpotlightCard';
 
 const inputClass =
-  'w-full rounded-xl border border-slate-200 bg-white/70 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/15 dark:border-white/10 dark:bg-white/[0.03] dark:text-white dark:focus:border-blue-400';
+  'w-full rounded-xl border border-slate-200 bg-white/70 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-acc focus:outline-none focus:ring-4 focus:ring-acc/15 dark:border-white/10 dark:bg-white/[0.03] dark:text-white';
 
 function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -66,8 +66,8 @@ function Contact() {
         <Reveal>
           <div className="glass relative overflow-hidden rounded-[32px] p-6 sm:p-10 lg:p-14">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-              <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-blue-500/20 blur-[100px]" />
-              <div className="absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-violet-500/20 blur-[110px]" />
+              <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-acc/20 blur-[100px]" />
+              <div className="absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-acc-2/20 blur-[110px]" />
               <div className="bg-grid mask-radial absolute inset-0 opacity-60" />
             </div>
 
@@ -91,7 +91,7 @@ function Contact() {
                       className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/60 p-3.5 dark:border-white/[0.07] dark:bg-white/[0.02]"
                     >
                       <div className="flex min-w-0 items-center gap-3.5">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/15 to-violet-500/15 text-blue-600 dark:text-blue-300">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-acc/15 to-acc-2/15 text-acc">
                           <info.icon className="h-4 w-4" />
                         </div>
                         <div className="min-w-0">
@@ -101,7 +101,7 @@ function Contact() {
                               href={info.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="block truncate text-sm font-medium text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-300"
+                              className="block truncate text-sm font-medium text-slate-900 hover:text-acc dark:text-white"
                             >
                               {info.value}
                             </a>
@@ -115,7 +115,7 @@ function Contact() {
                         <button
                           onClick={handleCopyEmail}
                           aria-label="Copy email address"
-                          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700 transition-colors hover:border-blue-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700 transition-colors hover:border-acc dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
                         >
                           {copiedEmail ? (
                             <>
