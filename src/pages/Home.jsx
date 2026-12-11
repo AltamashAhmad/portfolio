@@ -39,7 +39,7 @@ const CORE_STACK_SUMMARY = [
 
 function Home() {
   const [leetCodeStats, setLeetCodeStats] = useState({
-    totalSolved: 300,
+    totalSolved: 235,
   });
 
   const [githubStats, setGithubStats] = useState({
@@ -62,7 +62,7 @@ function Home() {
       .then((stats) => {
         if (mounted && stats?.totalSolved) {
           setLeetCodeStats({
-            totalSolved: Math.max(stats.totalSolved, 300),
+            totalSolved: stats.totalSolved,
           });
         }
       })
@@ -140,8 +140,8 @@ function Home() {
               </button>
 
               <a
-                href="/Altamash_Ahmad_Resume_2024.pdf"
-                download="Altamash_Ahmad_CV.pdf"
+                href="/Altamash_Ahmad_Resume_2026.pdf"
+                download="Altamash_Ahmad_Resume_2026.pdf"
                 className="inline-flex items-center gap-2 bg-white dark:bg-slate-900 hover:border-blue-500 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors"
               >
                 <FaDownload className="text-xs text-blue-600 dark:text-blue-400" />
