@@ -91,8 +91,8 @@ function Navbar() {
         <div className="flex items-center gap-2.5 shrink-0">
           <ThemeToggle />
           <a
-            href="/Altamash_Ahmad_Resume_2024.pdf"
-            download="Altamash_Ahmad_CV.pdf"
+            href="/Altamash_Ahmad_Resume_2026.pdf"
+            download="Altamash_Ahmad_Resume_2026.pdf"
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition-colors"
           >
             <FaDownload className="text-[11px]" />
@@ -146,8 +146,8 @@ function Navbar() {
           })}
           <div className="pt-2">
             <a
-              href="/Altamash_Ahmad_Resume_2024.pdf"
-              download="Altamash_Ahmad_CV.pdf"
+              href="/Altamash_Ahmad_Resume_2026.pdf"
+              download="Altamash_Ahmad_Resume_2026.pdf"
               className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700"
             >
               <FaDownload className="text-[11px]" />
