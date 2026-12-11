@@ -12,7 +12,6 @@ import {
   FaCheckCircle,
   FaBriefcase,
 } from 'react-icons/fa';
-import { fetchLeetCodeStats } from '../utils/leetcodeStats';
 import { fetchGitHubStats } from '../utils/githubStats';
 import { profileSummary } from '../data/aboutData';
 import { skillsData } from '../data/skillsData';
@@ -89,16 +88,10 @@ function FloatingBadge({ className, delay, children }) {
 
 function Home() {
   const { isDark } = useTheme();
-  const [leetCodeSolved, setLeetCodeSolved] = useState(235);
   const [publicRepos, setPublicRepos] = useState(20);
 
   useEffect(() => {
     let mounted = true;
-    fetchLeetCodeStats('altamash_96')
-      .then((stats) => {
-        if (mounted && stats?.totalSolved) setLeetCodeSolved(stats.totalSolved);
-      })
-      .catch(() => {});
     fetchGitHubStats('AltamashAhmad')
       .then((stats) => {
         if (mounted && stats?.publicRepos) setPublicRepos(Math.max(stats.publicRepos, 20));
@@ -113,7 +106,7 @@ function Home() {
 
   const stats = [
     { value: 3, suffix: '+', label: 'Years in production' },
-    { value: leetCodeSolved, suffix: '+', label: 'LeetCode solved' },
+    { value: 235, suffix: '+', label: 'LeetCode solved' },
     { value: 500, suffix: '+', label: 'DSA problems' },
     { value: publicRepos, suffix: '+', label: 'GitHub repositories' },
   ];
