@@ -76,19 +76,11 @@ export const fetchLeetCodeStats = async (username) => {
     return { ...cached, success: true };
   }
 
-  // No cache: one real attempt with a 5s timeout, then use fallback
+  // No cache: one real attempt with a 5s timeout. On failure return null, so the
+  // page keeps its own default instead of showing a made-up number.
   try {
     return await fetchFromAPI(username);
   } catch {
-    return {
-      totalSolved: 300,
-      easySolved: 0,
-      mediumSolved: 0,
-      hardSolved: 0,
-      acceptanceRate: 0,
-      ranking: 0,
-      timestamp: Date.now(),
-      success: false,
-    };
+    return null;
   }
 };
