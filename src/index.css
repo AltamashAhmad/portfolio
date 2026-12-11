@@ -155,7 +155,8 @@
   .animate-marquee,
   .animate-aurora,
   .animate-shimmer,
-  .animate-pulseRing {
+  .animate-pulseRing,
+  .animate-beam {
     animation: none !important;
   }
 }

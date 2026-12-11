@@ -46,6 +46,10 @@ module.exports = {
           from: { backgroundPosition: '200% 0' },
           to: { backgroundPosition: '-200% 0' },
         },
+        beam: {
+          from: { transform: 'translateX(-100%)' },
+          to: { transform: 'translateX(840%)' },
+        },
         pulseRing: {
           '0%': { transform: 'scale(0.8)', opacity: '0.7' },
           '100%': { transform: 'scale(2.2)', opacity: '0' },
@@ -57,6 +61,7 @@ module.exports = {
         blink: 'blink 1s step-end infinite',
         shimmer: 'shimmer 6s linear infinite',
         pulseRing: 'pulseRing 2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite',
+        beam: 'beam 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite',
       },
     },
   },

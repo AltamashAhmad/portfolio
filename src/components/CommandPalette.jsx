@@ -39,6 +39,7 @@ function CommandPalette() {
     () => [
       { group: 'Navigate', label: 'Overview', icon: FaHome, run: () => scrollToId('#home') },
       { group: 'Navigate', label: 'Experience', icon: FaBriefcase, run: () => scrollToId('#about') },
+      { group: 'Navigate', label: 'How I work', icon: FaShieldAlt, run: () => scrollToId('#process') },
       { group: 'Navigate', label: 'Projects', icon: FaCode, run: () => scrollToId('#projects') },
       { group: 'Navigate', label: 'Skills', icon: FaLayerGroup, run: () => scrollToId('#skills') },
       { group: 'Navigate', label: 'Contact', icon: FaEnvelope, run: () => scrollToId('#contact') },

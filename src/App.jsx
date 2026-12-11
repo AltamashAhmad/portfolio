@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import About from './pages/About';
 import Projects from './pages/Projects';
+import Process from './components/Process';
 import Skills from './components/Skills';
 import Contact from './pages/Contact';
 import ScrollToTopButton from './components/ScrollToTopButton';
@@ -23,10 +24,11 @@ function App() {
           <CursorGlow />
           <ScrollProgress />
           <Navbar />
-          {/* Recruiter-first flow: Overview -> Experience & Education -> Projects -> Skills -> Contact */}
+          {/* Recruiter-first flow: Overview -> Experience & Education -> How I work -> Projects -> Skills -> Contact */}
           <main className="relative z-10">
             <Home />
             <About />
+            <Process />
             <Projects />
             <Skills />
             <Contact />
