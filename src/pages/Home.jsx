@@ -39,7 +39,7 @@ const CORE_STACK_SUMMARY = [
 
 function Home() {
   const [leetCodeStats, setLeetCodeStats] = useState({
-    totalSolved: 300,
+    totalSolved: 235,
   });
 
   const [githubStats, setGithubStats] = useState({
@@ -62,7 +62,7 @@ function Home() {
       .then((stats) => {
         if (mounted && stats?.totalSolved) {
           setLeetCodeStats({
-            totalSolved: Math.max(stats.totalSolved, 300),
+            totalSolved: stats.totalSolved,
           });
         }
       })

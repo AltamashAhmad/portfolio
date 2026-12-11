@@ -23,7 +23,7 @@ export const education = [
       "SOLID Principles (Scaler)",
       "Oracle Java Foundations",
       "Hands-On SQL",
-      "500+ DSA problems solved, 300+ on LeetCode",
+      "500+ DSA problems solved, 235+ on LeetCode",
     ],
   },
 ];
@@ -56,7 +56,7 @@ export const certifications = [
   },
   {
     title: "500+ Data Structures & Algorithms",
-    issuer: "LeetCode (300+) & Competitive Platforms",
+    issuer: "LeetCode (235+) & Competitive Platforms",
     focus: "Graph algorithms, dynamic programming, trees, concurrency, and system design trade-offs",
   },
 ];
