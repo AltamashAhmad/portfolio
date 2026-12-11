@@ -1,6 +1,6 @@
 export const profileSummary = {
   name: "Altamash Ahmad",
-  title: "Full-Stack Software Engineer – Enterprise GenAI & Frontend",
+  title: "Full-Stack Software Engineer – API Security & Enterprise GenAI",
   location: "Abu Dhabi, UAE",
   relocation: "Open to Remote Opportunities",
   email: "altamashahmadajaz2@gmail.com",
@@ -9,7 +9,7 @@ export const profileSummary = {
   github: "https://github.com/AltamashAhmad",
   portfolio: "https://altamashahmad.com",
   summary:
-    "Frontend-focused Full-Stack Engineer with 3+ years shipping customer-facing products using Next.js, React, TypeScript, Tailwind CSS, Node.js, PostgreSQL, and Amazon Web Services. Built interactive multi-model AI applications, a Slack-native enterprise assistant, production ERP workflows, and high-performance European e-commerce experiences. Combines product-minded UI engineering with API integration, authentication, cloud delivery, security, and measurable performance optimization.",
+    "Full-Stack Engineer with 3+ years building production web apps and APIs with Next.js, React, TypeScript, Node.js, PostgreSQL, and Amazon Web Services, with a focus on application security: finding and fixing broken access control, authentication flaws, race conditions, and missing rate limits, proven with OWASP ZAP scans and exploit-driven tests. Built multi-model AI applications, a Slack-native enterprise assistant, and production ERP workflows.",
 };
 
 export const education = [
@@ -29,6 +29,16 @@ export const education = [
 ];
 
 export const certifications = [
+  {
+    title: "Introduction to Agents",
+    issuer: "Mercor · Cert # MRC-2026-WFHN4LKK",
+    focus: "Agent workflows, tool use, and evaluating agent behaviour",
+  },
+  {
+    title: "Mastering Model Mechanics",
+    issuer: "Mercor · Cert # MRC-2026-3B4LVW3W",
+    focus: "How language models work and how to evaluate their outputs",
+  },
   {
     title: "SOLID Principles & Low-Level Design",
     issuer: "Scaler",

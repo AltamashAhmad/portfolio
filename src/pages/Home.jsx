@@ -28,6 +28,10 @@ const CORE_STACK_SUMMARY = [
     tech: 'Node.js, Express 5, NestJS, PostgreSQL, Prisma ORM, Redis, MongoDB, Firebase',
   },
   {
+    label: 'Application Security',
+    tech: 'OWASP API Top 10, OWASP ZAP, JWT/OAuth 2.0 hardening, race conditions, rate limiting',
+  },
+  {
     label: 'Cloud & Quality',
     tech: 'Amazon Web Services (AWS), Docker, GitHub Actions CI/CD, Jest, Supertest, CDN/SSL',
   },
@@ -292,7 +296,7 @@ function Home() {
               View Full Skills Matrix →
             </button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {CORE_STACK_SUMMARY.map((item) => (
               <div
                 key={item.label}
