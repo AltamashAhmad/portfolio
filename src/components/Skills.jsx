@@ -1,102 +1,98 @@
-import { motion } from 'framer-motion';
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { FaChevronDown } from 'react-icons/fa';
 import { categories, coreSkillNames, skillsData } from '../data/skillsData';
+import SectionHeading from './SectionHeading';
+import SpotlightCard from './fx/SpotlightCard';
 
 function Skills() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [showAllSkills, setShowAllSkills] = useState(false);
 
-  const filteredSkills =
-    activeCategory === 'all'
-      ? skillsData
-      : skillsData.filter((skill) => skill.category === activeCategory);
-
+  const filteredSkills = activeCategory === 'all' ? skillsData : skillsData.filter((s) => s.category === activeCategory);
   const displayedSkills =
-    activeCategory === 'all' && !showAllSkills
-      ? filteredSkills.filter((skill) => coreSkillNames.includes(skill.name))
-      : filteredSkills;
-
+    activeCategory === 'all' && !showAllSkills ? filteredSkills.filter((s) => coreSkillNames.includes(s.name)) : filteredSkills;
   const hiddenCount = Math.max(0, skillsData.length - displayedSkills.length);
+  const active = categories.find((c) => c.id === activeCategory);
 
   return (
-    <section
-      id="skills"
-      className="py-16 sm:py-20 bg-slate-50 dark:bg-[#0E1422] border-b border-slate-200 dark:border-slate-800/80 transition-colors duration-200"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header + Category Filter Tabs */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-              Engineering Capabilities
-            </span>
-            <h2 className="mt-1 text-3xl sm:text-4xl font-heading font-bold text-slate-900 dark:text-white">
-              Technical Skills
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
-              Production stack across Frontend Architecture, Enterprise GenAI,
-              Backend &amp; Data, and Cloud Delivery.
-            </p>
-          </div>
+    <section id="skills" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Toolkit"
+          title="Skills &"
+          accent="stack"
+          after="."
+          subtitle="Production stack across frontend, enterprise GenAI, backend and data, application security, and cloud delivery."
+        />
 
-          {/* Category Filter Buttons */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <button
-                key={category.id}
-                onClick={() => setActiveCategory(category.id)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                  activeCategory === category.id
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                {category.name}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Skills Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {displayedSkills.map((skill, index) => (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.25, delay: index * 0.02 }}
-              className="rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-4 flex items-start gap-3.5 shadow-sm hover:border-blue-500/50 transition-colors"
+        <div className="mb-6 flex flex-wrap gap-1 rounded-3xl border border-slate-200 bg-white/60 p-1 backdrop-blur dark:border-white/10 dark:bg-white/[0.03] sm:w-fit sm:rounded-full">
+          {categories.map((category) => (
+            <button
+              key={category.id}
+              onClick={() => setActiveCategory(category.id)}
+              className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                activeCategory === category.id ? 'text-white' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+              }`}
             >
-              <div className="text-2xl p-2.5 rounded-lg bg-slate-50 dark:bg-[#0B0F19] border border-slate-200/70 dark:border-slate-800 shrink-0">
-                {skill.icon}
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-sm font-heading font-bold text-slate-900 dark:text-white truncate">
-                  {skill.name}
-                </h3>
-                {skill.context && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                    {skill.context}
-                  </p>
-                )}
-              </div>
-            </motion.div>
+              {activeCategory === category.id && (
+                <motion.span
+                  layoutId="skill-tab"
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 shadow-[0_6px_20px_-6px_rgba(99,102,241,0.8)]"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                />
+              )}
+              <span className="relative">{category.name}</span>
+            </button>
           ))}
         </div>
 
-        {/* Show All / Show Less Button */}
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={activeCategory}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="mb-8 max-w-3xl font-mono text-xs leading-relaxed text-slate-500"
+          >
+            {'// '}
+            {active?.description}
+          </motion.p>
+        </AnimatePresence>
+
+        <motion.div layout className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <AnimatePresence mode="popLayout">
+            {displayedSkills.map((skill, index) => (
+              <motion.div
+                layout
+                key={skill.name}
+                initial={{ opacity: 0, scale: 0.94, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.35, delay: Math.min(index * 0.025, 0.3), ease: [0.22, 1, 0.36, 1] }}
+              >
+                <SpotlightCard className="glass group flex h-full items-start gap-3.5 rounded-2xl p-4 transition-transform duration-300 hover:-translate-y-1">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-2xl shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:rotate-[-4deg] dark:border-white/10 dark:bg-white/[0.05]">
+                    {skill.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold leading-snug text-slate-900 dark:text-white">{skill.name}</h3>
+                    {skill.context && (
+                      <p className="mt-1 text-xs leading-snug text-slate-500 dark:text-slate-400">{skill.context}</p>
+                    )}
+                  </div>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
         {activeCategory === 'all' && (
-          <div className="flex justify-center mt-10">
-            <button
-              onClick={() => setShowAllSkills(!showAllSkills)}
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-colors"
-            >
-              <span>
-                {showAllSkills
-                  ? 'Show Core Skills Only (12)'
-                  : `Show All Skills (+${hiddenCount} More)`}
-              </span>
+          <div className="mt-10 flex justify-center">
+            <button onClick={() => setShowAllSkills(!showAllSkills)} className="btn-ghost">
+              {showAllSkills ? `Show core skills only (${coreSkillNames.length})` : `Show all skills (+${hiddenCount} more)`}
+              <FaChevronDown className={`text-[10px] transition-transform ${showAllSkills ? 'rotate-180' : ''}`} />
             </button>
           </div>
         )}
