@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FaDownload, FaSearch } from 'react-icons/fa';
 import ThemeToggle from './ThemeToggle';
+import Logo from './Logo';
 
 const NAVIGATION_ITEMS = [
   { name: 'Overview', href: '#home' },
@@ -53,10 +54,10 @@ function Navbar() {
         }`}
       >
         <button onClick={() => scrollToSection('#home')} className="group flex shrink-0 items-center gap-2.5 rounded-full text-left">
-          {/* Photo with a green gradient ring; the ring brightens on hover. */}
-          <span className="relative h-9 w-9 shrink-0 rounded-full bg-gradient-to-br from-lime-300 via-emerald-400 to-teal-400 p-[2px] shadow-[0_0_24px_-4px_rgba(52,211,153,0.7)] transition-shadow duration-300 group-hover:shadow-[0_0_28px_-2px_rgba(52,211,153,0.9)]">
-            <img src="/avatar.jpg" alt="" width="32" height="32" className="h-full w-full rounded-full object-cover ring-2 ring-white dark:ring-ink" />
-            <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-400 dark:border-ink" aria-hidden="true" />
+          {/* Shield logo; it tilts and glows a little on hover. */}
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+            <span className="absolute inset-1 rounded-full bg-acc/40 opacity-60 blur-md transition-opacity duration-300 group-hover:opacity-100" />
+            <Logo className="relative h-9 w-9" />
           </span>
           <span className="hidden leading-tight sm:block">
             <span className="block text-sm font-semibold text-slate-900 dark:text-white">Altamash Ahmad</span>
