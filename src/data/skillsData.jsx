@@ -11,6 +11,9 @@ import {
   FaBrain,
   FaProjectDiagram,
   FaTachometerAlt,
+  FaShieldAlt,
+  FaBug,
+  FaUserSecret,
 } from "react-icons/fa";
 import {
   SiMongodb,
@@ -35,7 +38,7 @@ export const categories = [
   {
     id: "all",
     name: "All Domains",
-    description: "Complete full-stack, GenAI, backend, and cloud engineering stack",
+    description: "Complete full-stack, GenAI, backend, security, and cloud engineering stack",
   },
   {
     id: "frontend",
@@ -56,6 +59,12 @@ export const categories = [
       "Node.js, Express 5, NestJS, REST APIs, authentication/authorization, PostgreSQL, Prisma ORM, Redis, MongoDB, Firebase",
   },
   {
+    id: "security",
+    name: "Application Security",
+    description:
+      "OWASP API Top 10, OWASP ZAP, broken access control, JWT/OAuth 2.0 hardening, race conditions, rate limiting, prompt-injection defenses",
+  },
+  {
     id: "cloud",
     name: "Cloud & Quality",
     description:
@@ -74,6 +83,7 @@ export const coreSkillNames = [
   "NestJS",
   "PostgreSQL & Prisma",
   "Redis",
+  "OWASP API Security Top 10",
   "Amazon Web Services",
   "CI/CD & GitHub Actions",
 ];
@@ -200,9 +210,41 @@ export const skillsData = [
   },
   {
     name: "OAuth 2.0, JWT & API Security",
-    category: "backend",
+    category: "security",
     context: "Helmet, CORS, per-user rate limiting & Stripe idempotency",
     icon: <FaLock className="text-teal-600" />,
+  },
+
+  // Application Security
+  {
+    name: "OWASP API Security Top 10",
+    category: "security",
+    context: "API Security Lab · BOLA, broken auth, mass assignment, races",
+    icon: <FaShieldAlt className="text-emerald-600" />,
+  },
+  {
+    name: "OWASP ZAP",
+    category: "security",
+    context: "Active scans, request replay & access-control testing",
+    icon: <FaBug className="text-rose-600" />,
+  },
+  {
+    name: "Race Conditions & Locking",
+    category: "security",
+    context: "Pessimistic locking at Zylo · double-booking exploit & fix",
+    icon: <FaLock className="text-indigo-600" />,
+  },
+  {
+    name: "Rate Limiting & Brute-Force Defense",
+    category: "security",
+    context: "Redis per-minute & per-hour limiters · failed-login lockout (HTTP 429)",
+    icon: <FaTachometerAlt className="text-amber-600" />,
+  },
+  {
+    name: "Prompt-Injection Defenses",
+    category: "security",
+    context: "Server-side guards in One Point Interview AI",
+    icon: <FaUserSecret className="text-slate-700 dark:text-slate-300" />,
   },
 
   // Cloud / Quality
