@@ -5,6 +5,7 @@ import { projects, filters } from '../data/projectsData';
 import SectionHeading from '../components/SectionHeading';
 import SpotlightCard from '../components/fx/SpotlightCard';
 import TiltCard from '../components/fx/TiltCard';
+import ProjectVisual from '../components/visuals/ProjectVisual';
 
 const TYPE_LABEL = {
   security: 'Application Security',
@@ -54,13 +55,8 @@ const ProjectCard = forwardRef(function ProjectCard({ project, index }, ref) {
                     {(project.links.github || '').replace('https://github.com/', 'github.com/')}
                   </span>
                 </div>
-                <div className="aspect-video overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
+                <div className="aspect-video overflow-hidden transition-transform duration-700 ease-out group-hover:scale-[1.02]">
+                  <ProjectVisual project={project} />
                 </div>
               </div>
             </TiltCard>
@@ -129,12 +125,12 @@ function Projects() {
           after="."
           subtitle="Security, GenAI and full-stack work with direct links to source code and live deployments."
         >
-          <div className="mt-8 inline-flex flex-wrap gap-1 rounded-full border border-slate-200 bg-white/60 p-1 backdrop-blur dark:border-white/10 dark:bg-white/[0.03]">
+          <div className="mt-8 inline-flex max-w-full gap-1 overflow-x-auto rounded-full border [scrollbar-width:none] border-slate-200 bg-white/60 p-1 backdrop-blur dark:border-white/10 dark:bg-white/[0.03]">
             {filters.map(({ label, value }) => (
               <button
                 key={value}
                 onClick={() => setFilter(value)}
-                className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors sm:px-4 ${
                   filter === value ? 'text-slate-950' : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
