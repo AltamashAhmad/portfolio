@@ -247,8 +247,10 @@ function Home() {
                 <div className="relative shrink-0">
                   <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-acc via-acc-2 to-acc-3 opacity-70 blur-sm" />
                   <img
-                    src="/profile.jpg"
+                    src="/avatar.jpg"
                     alt="Altamash Ahmad"
+                    width="64"
+                    height="64"
                     className="relative h-16 w-16 rounded-2xl object-cover ring-2 ring-white dark:ring-ink"
                   />
                 </div>
