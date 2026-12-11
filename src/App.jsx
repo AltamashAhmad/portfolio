@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -6,24 +7,35 @@ import Projects from './pages/Projects';
 import Skills from './components/Skills';
 import Contact from './pages/Contact';
 import ScrollToTopButton from './components/ScrollToTopButton';
+import CommandPalette from './components/CommandPalette';
+import Backdrop from './components/fx/Backdrop';
+import ScrollProgress from './components/fx/ScrollProgress';
+import CursorGlow from './components/fx/CursorGlow';
 import { ThemeProvider } from './contexts/ThemeContext';
 
 function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen flex flex-col bg-white dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 transition-colors duration-200">
-        <Navbar />
-        <main className="flex-grow">
-          {/* Recruiter-first flow: Overview -> Experience & Education -> Featured Projects -> Technical Skills -> Contact */}
-          <Home />
-          <About />
-          <Projects />
-          <Skills />
-          <Contact />
-        </main>
-        <Footer />
-        <ScrollToTopButton />
-      </div>
+      {/* Respects the visitor's "reduce motion" setting for every animation */}
+      <MotionConfig reducedMotion="user">
+        <div className="relative min-h-screen overflow-x-clip transition-colors duration-300">
+          <Backdrop />
+          <CursorGlow />
+          <ScrollProgress />
+          <Navbar />
+          {/* Recruiter-first flow: Overview -> Experience & Education -> Projects -> Skills -> Contact */}
+          <main className="relative z-10">
+            <Home />
+            <About />
+            <Projects />
+            <Skills />
+            <Contact />
+          </main>
+          <Footer />
+          <ScrollToTopButton />
+          <CommandPalette />
+        </div>
+      </MotionConfig>
     </ThemeProvider>
   );
 }
