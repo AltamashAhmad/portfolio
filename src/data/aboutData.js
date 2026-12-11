@@ -7,7 +7,7 @@ export const profileSummary = {
   phone: "+971-568408658",
   linkedin: "https://www.linkedin.com/in/altamash9648/",
   github: "https://github.com/AltamashAhmad",
-  portfolio: "https://altamashahmad.com",
+  portfolio: "https://altamashportfolio-inky.vercel.app",
   summary:
     "Full-Stack Engineer with 3+ years building production web apps and APIs with Next.js, React, TypeScript, Node.js, PostgreSQL, and Amazon Web Services, with a focus on application security: finding and fixing broken access control, authentication flaws, race conditions, and missing rate limits, proven with OWASP ZAP scans and exploit-driven tests. Built multi-model AI applications, a Slack-native enterprise assistant, and production ERP workflows.",
 };

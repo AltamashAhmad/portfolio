@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://altamashahmad.com/sitemap.xml 
+Sitemap: https://altamashportfolio-inky.vercel.app/sitemap.xml 
