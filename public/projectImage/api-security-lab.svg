@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="50%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#090A10" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)" />
+  <text x="70" y="95" fill="#F8FAFC" font-size="40" font-weight="700">api-security-lab</text>
+  <text x="70" y="135" fill="#94A3B8" font-size="22">OWASP API Top 10 · exploit → fix → re-test</text>
+
+  <text x="70" y="205" fill="#64748B" font-size="20">ATTACK</text>
+  <text x="760" y="205" fill="#64748B" font-size="20">NO FIX</text>
+  <text x="960" y="205" fill="#64748B" font-size="20">FIXED</text>
+  <line x1="70" y1="222" x2="1130" y2="222" stroke="#1E293B" stroke-width="2" />
+
+  <g font-size="22">
+    <text x="70" y="270" fill="#E2E8F0">Read another user's booking (BOLA)</text>
+    <text x="760" y="270" fill="#F87171">200</text>
+    <text x="960" y="270" fill="#34D399">404</text>
+
+    <text x="70" y="330" fill="#E2E8F0">Forged token, alg "none"</text>
+    <text x="760" y="330" fill="#F87171">200</text>
+    <text x="960" y="330" fill="#34D399">401</text>
+
+    <text x="70" y="390" fill="#E2E8F0">Expired token reused</text>
+    <text x="760" y="390" fill="#F87171">200</text>
+    <text x="960" y="390" fill="#34D399">401</text>
+
+    <text x="70" y="450" fill="#E2E8F0">Set own booking to paid, price 0</text>
+    <text x="760" y="450" fill="#F87171">saved</text>
+    <text x="960" y="450" fill="#34D399">400</text>
+
+    <text x="70" y="510" fill="#E2E8F0">20 parallel bookings, one slot</text>
+    <text x="760" y="510" fill="#F87171">20</text>
+    <text x="960" y="510" fill="#34D399">1</text>
+
+    <text x="70" y="570" fill="#E2E8F0">30 password guesses</text>
+    <text x="760" y="570" fill="#F87171">0 blocked</text>
+    <text x="960" y="570" fill="#34D399">25 blocked</text>
+  </g>
+  <text x="70" y="635" fill="#475569" font-size="18">Node.js · node:test · 26 tests</text>
+</svg>

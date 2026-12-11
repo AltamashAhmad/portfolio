@@ -1,5 +1,33 @@
 export const projects = [
   {
+    title: "API Security Lab – OWASP API Top 10 Exploits & Fixes",
+    description:
+      "A booking API with five deliberate OWASP API Top 10 flaws, an attack script that proves each one, and the fix that blocks it, re-tested before and after.",
+    type: "security",
+    tech: [
+      "Node.js",
+      "node:crypto",
+      "node:test",
+      "JWT (HS256)",
+      "scrypt",
+      "OWASP API Top 10",
+      "GitHub Actions",
+    ],
+    startDate: "2026-12-11",
+    endDate: null,
+    image: "/projectImage/api-security-lab.svg",
+    links: {
+      github: "https://github.com/AltamashAhmad/api-security-lab",
+      live: null,
+    },
+    highlights: [
+      "Broken object level authorization: one ownership check for every booking-id route; another customer's booking went from 200 to 404, the same response as a missing id",
+      "Broken authentication: rejected forged alg \"none\" tokens and expired tokens (200 to 401) with HS256-only, constant-time signature checks and enforced expiry",
+      "Race condition (CWE-362): 20 parallel requests for one slot created 20 bookings before the fix and 1 after, by claiming the slot before the payment wait",
+      "Mass assignment and password guessing: allowlisted editable fields (status/price edits now 400) and limited failed logins, so 25 of 30 guesses got HTTP 429",
+    ],
+  },
+  {
     title: "One Point Interview AI – Interactive Multi-Model AI Application",
     description:
       "Interactive multi-model AI technical interview platform built with React 19, Express 5, and Firebase across Groq/Llama, Gemini, and OpenRouter.",
@@ -86,6 +114,7 @@ export const projects = [
 
 export const filters = [
   { label: "All", value: "all" },
+  { label: "Security", value: "security" },
   { label: "GenAI", value: "genai" },
   { label: "Full Stack", value: "fullstack" },
   { label: "Backend", value: "backend" },
