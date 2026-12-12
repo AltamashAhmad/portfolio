@@ -16,6 +16,7 @@ export const projects = [
     startDate: "2026-12-11",
     endDate: null,
     image: "/projectImage/api-security-lab.svg",
+    visual: "security-lab",
     links: {
       github: "https://github.com/AltamashAhmad/api-security-lab",
       live: null,
@@ -46,6 +47,7 @@ export const projects = [
     startDate: "2025-01-01",
     endDate: null,
     image: "/projectImage/Ai.png",
+    visual: "interview-ai",
     links: {
       github: "https://github.com/AltamashAhmad/one-point-interview-ai",
       live: "https://main.d369q8sr84jlxa.amplifyapp.com/",
@@ -73,6 +75,7 @@ export const projects = [
     startDate: "2024-02-01",
     endDate: "2024-05-01",
     image: "/projectImage/drone.png",
+    visual: "drone",
     links: {
       github: "https://github.com/AltamashAhmad/Drone-Survey-Management-System",
       live: null,
@@ -100,6 +103,7 @@ export const projects = [
     startDate: "2024-01-01",
     endDate: "2024-03-15",
     image: "/projectImage/property.png",
+    visual: "property",
     links: {
       github: "https://github.com/AltamashAhmad/Property-Listing-System",
       live: null,
