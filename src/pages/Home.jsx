@@ -213,30 +213,6 @@ function Home() {
               <HeroScene key={isDark ? 'dark' : 'light'} dark={isDark} />
             </Suspense>
 
-            {/* Portrait in the middle of the globe: spinning gradient ring, soft glow, current-role pill. */}
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1.2, delay: 0.5, ease: EASE }}
-                className="relative"
-              >
-                <div className="absolute -inset-12 rounded-full bg-acc/25 blur-3xl" />
-                <div className="absolute -inset-[10px] rounded-full bg-[conic-gradient(from_0deg,rgb(var(--acc-2)),rgb(var(--acc)),rgb(var(--acc-3)),transparent_62%,rgb(var(--acc-2)))] motion-safe:animate-[spin_9s_linear_infinite]" />
-                <img
-                  src="/avatar.jpg"
-                  alt="Altamash Ahmad"
-                  width="240"
-                  height="240"
-                  className="relative h-[150px] w-[150px] rounded-full object-cover ring-[5px] ring-white sm:h-[200px] sm:w-[200px] lg:h-[236px] lg:w-[236px] dark:ring-ink"
-                />
-                <span className="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-200 bg-white/90 px-3 py-1 text-[11px] font-medium text-slate-700 shadow-lg backdrop-blur dark:border-white/10 dark:bg-ink-800/90 dark:text-slate-200">
-                  <FaBriefcase className="text-[10px] text-acc" />
-                  Currently <strong className="-ml-0.5 font-semibold">@ Zylo</strong>
-                </span>
-              </motion.div>
-            </div>
-
             <FloatingBadge delay={1.4} className="left-0 top-[14%] hidden sm:flex">
               <FaShieldAlt className="text-emerald-500" />
               <span className="font-mono text-slate-700 dark:text-slate-200">
@@ -246,6 +222,12 @@ function Home() {
             <FloatingBadge delay={1.7} className="bottom-[12%] right-0 hidden sm:flex">
               <FaCheckCircle className="text-emerald-500" />
               <span className="font-mono text-slate-700 dark:text-slate-200">26 / 26 tests passing</span>
+            </FloatingBadge>
+            <FloatingBadge delay={2} className="bottom-[2%] left-[6%] hidden lg:flex">
+              <FaBriefcase className="text-acc" />
+              <span className="text-slate-700 dark:text-slate-200">
+                Currently <strong className="font-semibold">@ Zylo</strong>
+              </span>
             </FloatingBadge>
           </motion.div>
         </div>
