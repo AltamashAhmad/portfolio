@@ -1,6 +1,6 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaAward, FaCheckCircle, FaExternalLinkAlt, FaGraduationCap } from 'react-icons/fa';
+import { FaAward, FaCheckCircle, FaChevronDown, FaExternalLinkAlt, FaGraduationCap } from 'react-icons/fa';
 import { education, certifications } from '../data/aboutData';
 import Reveal from './fx/Reveal';
 import SpotlightCard from './fx/SpotlightCard';
@@ -135,7 +135,10 @@ function GpaRing({ value, scale }) {
   );
 }
 
+const FIRST_VISIBLE = 6;
+
 function Credentials() {
+  const [showAll, setShowAll] = useState(false);
   const school = education[0];
   const [gpa, gpaScale] = (school.score.match(/[\d.]+\/[\d.]+/)?.[0] || '').split('/');
   const certificateCount = certifications.filter((c) => c.kind !== 'practice').length;
@@ -192,10 +195,19 @@ function Credentials() {
       </Reveal>
 
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {certifications.map((cert, i) => (
-          <CertificateCard key={cert.title} cert={cert} index={i} />
+        {(showAll ? certifications : certifications.slice(0, FIRST_VISIBLE)).map((cert, i) => (
+          <CertificateCard key={cert.title} cert={cert} index={i % FIRST_VISIBLE} />
         ))}
       </div>
+
+      {certifications.length > FIRST_VISIBLE && (
+        <div className="mt-6 flex justify-center">
+          <button type="button" onClick={() => setShowAll((v) => !v)} className="btn-ghost !px-5 !py-2.5 !text-xs" aria-expanded={showAll}>
+            {showAll ? 'Show fewer' : `Show all ${certifications.length}`}
+            <FaChevronDown className={`text-[10px] transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`} />
+          </button>
+        </div>
+      )}
     </div>
   );
 }
