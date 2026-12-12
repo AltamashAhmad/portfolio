@@ -57,6 +57,7 @@ export const certifications = [
   {
     title: "500+ Data Structures & Algorithms",
     issuer: "LeetCode (235+) & Competitive Platforms",
+    kind: "practice", // problem-solving record, not a certificate
     focus: "Graph algorithms, dynamic programming, trees, concurrency, and system design trade-offs",
   },
 ];
