@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaAward, FaCheckCircle, FaChevronDown, FaExternalLinkAlt, FaGraduationCap } from 'react-icons/fa';
+import { FaArrowRight, FaAward, FaCheck, FaChevronDown, FaGraduationCap } from 'react-icons/fa';
 import { education, certifications } from '../data/aboutData';
 import Reveal from './fx/Reveal';
 import SpotlightCard from './fx/SpotlightCard';
@@ -14,7 +14,7 @@ function Seal({ letter }) {
     return `${(32 + r * Math.cos(angle)).toFixed(2)},${(32 + r * Math.sin(angle)).toFixed(2)}`;
   }).join(' ');
   return (
-    <svg viewBox="0 0 64 64" className="h-14 w-14 shrink-0 transition-transform duration-700 ease-out group-hover:rotate-[24deg]" aria-hidden="true">
+    <svg viewBox="0 0 64 64" className="h-10 w-10 shrink-0 transition-transform duration-700 ease-out group-hover:rotate-[30deg]" aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" style={{ stopColor: 'rgb(var(--acc-2))' }} />
@@ -24,75 +24,73 @@ function Seal({ letter }) {
       </defs>
       <polygon points={points} fill={`url(#${id})`} />
       <circle cx="32" cy="32" r="21" className="fill-white dark:fill-ink-900" />
-      <circle cx="32" cy="32" r="18" fill="none" stroke={`url(#${id})`} strokeWidth="1" strokeDasharray="2 2.4" />
-      <text
-        x="32"
-        y="37.5"
-        textAnchor="middle"
-        className="fill-slate-900 font-mono text-[15px] font-bold dark:fill-white"
-      >
+      <circle cx="32" cy="32" r="18" fill="none" stroke={`url(#${id})`} strokeWidth="1.2" strokeDasharray="2 2.4" />
+      <text x="32" y="38.5" textAnchor="middle" className="fill-slate-900 font-mono text-[18px] font-bold dark:fill-white">
         {letter}
       </text>
     </svg>
   );
 }
 
-// Faint concentric lines in the corner, like the guilloche pattern on certificates.
-function Guilloche() {
+// Faint concentric lines in a corner, like the guilloche pattern on certificates.
+function Guilloche({ className = '' }) {
   return (
-    <svg viewBox="0 0 200 200" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 text-acc opacity-[0.14] transition-opacity duration-500 group-hover:opacity-30" aria-hidden="true">
-      {Array.from({ length: 9 }, (_, i) => (
-        <circle key={i} cx="100" cy="100" r={20 + i * 9} fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray={i % 2 ? '1 4' : 'none'} />
+    <svg viewBox="0 0 200 200" className={`pointer-events-none absolute text-acc ${className}`} aria-hidden="true">
+      {Array.from({ length: 10 }, (_, i) => (
+        <circle key={i} cx="100" cy="100" r={14 + i * 9} fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray={i % 2 ? '1 4' : 'none'} />
       ))}
     </svg>
   );
 }
 
-function CertificateCard({ cert, index }) {
-  const issuerName = cert.issuer.split('·')[0].trim();
+// One certificate as a compact row: seal, title, issuer and date. Rows with a
+// credential link open it in a new tab.
+function CertificateRow({ cert, index }) {
   const isPractice = cert.kind === 'practice';
+  const issuerName = cert.issuer.split('·')[0].trim();
   const Tag = cert.url ? 'a' : 'div';
-  const linkProps = cert.url ? { href: cert.url, target: '_blank', rel: 'noopener noreferrer' } : {};
+  const linkProps = cert.url
+    ? { href: cert.url, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${cert.title}, ${issuerName}: show credential` }
+    : {};
 
   return (
-    <Reveal delay={0.06 * index} className="h-full">
+    <motion.li
+      initial={{ opacity: 0, y: 10 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 0.45, delay: 0.05 * index, ease: [0.22, 1, 0.36, 1] }}
+    >
       <Tag
         {...linkProps}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50/60 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-acc/40 hover:shadow-[0_20px_50px_-24px_rgb(var(--acc)/0.55)] dark:border-white/[0.07] dark:from-white/[0.05] dark:to-white/[0.01]"
+        title={cert.credentialId ? `Credential ID: ${cert.credentialId}` : undefined}
+        className="group relative flex h-full items-center gap-3 overflow-hidden rounded-xl border border-slate-200/80 bg-white/70 p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-acc/45 hover:shadow-[0_14px_34px_-20px_rgb(var(--acc)/0.7)] dark:border-white/[0.06] dark:bg-white/[0.025] dark:hover:bg-acc/[0.05]"
       >
-        <Guilloche />
         {/* Foil shine that sweeps across on hover */}
-        <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-all duration-700 ease-out group-hover:left-[120%] group-hover:opacity-100 dark:via-white/10" />
+        <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-0 transition-all duration-700 ease-out group-hover:left-[130%] group-hover:opacity-100 dark:via-white/10" />
 
-        <div className="relative flex items-start gap-4">
-          <Seal letter={issuerName.charAt(0).toUpperCase()} />
-          <div className="min-w-0 pt-1">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-acc">
-              {issuerName}
-              {cert.issued && <span className="text-slate-400"> · {cert.issued}</span>}
-            </p>
-            <h4 className="mt-1.5 text-[15px] font-semibold leading-snug text-slate-900 dark:text-white">{cert.title}</h4>
-          </div>
+        <Seal letter={issuerName.charAt(0).toUpperCase()} />
+        <div className="relative min-w-0 flex-1">
+          <p className="text-[13px] font-semibold leading-snug text-slate-900 dark:text-white">{cert.title}</p>
+          <p className="mt-1 truncate font-mono text-[10px] uppercase tracking-[0.12em] text-acc">
+            {isPractice ? 'LeetCode & more' : issuerName}
+            {cert.issued && <span className="text-slate-400 dark:text-slate-500"> · {cert.issued}</span>}
+          </p>
         </div>
 
-        <p className="relative mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{cert.focus}</p>
-
-        <div className="relative mt-auto flex items-center justify-between gap-3 border-t border-dashed border-slate-200 pt-3 dark:border-white/10">
-          <span className="truncate font-mono text-[10px] text-slate-400">
-            {cert.credentialId ? `ID ${cert.credentialId}` : isPractice ? 'Practice record' : 'Certificate'}
+        {cert.url ? (
+          <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-acc/10 text-acc ring-1 ring-inset ring-acc/25 transition-all duration-300 group-hover:bg-acc group-hover:text-white dark:group-hover:text-ink">
+            <FaArrowRight className="-rotate-45 text-[10px] transition-transform duration-300 group-hover:rotate-0" />
           </span>
-          {cert.url ? (
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-acc/10 px-2.5 py-1 text-[11px] font-semibold text-acc transition-colors group-hover:bg-acc group-hover:text-white dark:group-hover:text-slate-950">
-              Show credential <FaExternalLinkAlt className="text-[8px]" />
-            </span>
-          ) : (
-            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] text-slate-400">
-              <FaCheckCircle className="text-[10px] text-acc" /> {isPractice ? 'Ongoing' : 'Earned'}
-            </span>
-          )}
-        </div>
+        ) : (
+          <span
+            className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] text-slate-400 ring-1 ring-inset ring-slate-200 dark:text-slate-500 dark:ring-white/10"
+            title={isPractice ? 'Practice record' : 'Earned'}
+          >
+            <FaCheck />
+          </span>
+        )}
       </Tag>
-    </Reveal>
+    </motion.li>
   );
 }
 
@@ -103,7 +101,7 @@ function GpaRing({ value, scale }) {
   const share = Math.min(1, Number(value) / Number(scale || 10));
   const id = `gpa-${useId().replace(/:/g, '')}`;
   return (
-    <div className="relative h-36 w-36">
+    <div className="relative h-28 w-28 shrink-0">
       <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
@@ -111,14 +109,14 @@ function GpaRing({ value, scale }) {
             <stop offset="1" style={{ stopColor: 'rgb(var(--acc-3))' }} />
           </linearGradient>
         </defs>
-        <circle cx="64" cy="64" r={r} fill="none" strokeWidth="9" className="stroke-slate-200 dark:stroke-white/[0.07]" />
+        <circle cx="64" cy="64" r={r} fill="none" strokeWidth="10" className="stroke-slate-200 dark:stroke-white/[0.07]" />
         <motion.circle
           cx="64"
           cy="64"
           r={r}
           fill="none"
           stroke={`url(#${id})`}
-          strokeWidth="9"
+          strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={circumference}
           initial={{ strokeDashoffset: circumference }}
@@ -128,14 +126,38 @@ function GpaRing({ value, scale }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-gradient text-4xl font-semibold tracking-tight">{value}</span>
-        <span className="font-mono text-[10px] text-slate-500">/ {scale} GPA</span>
+        <span className="text-gradient text-3xl font-semibold tracking-tight">{value}</span>
+        <span className="font-mono text-[9px] text-slate-500">/ {scale} GPA</span>
       </div>
     </div>
   );
 }
 
-const FIRST_VISIBLE = 6;
+// The study years ("2020–2024") as a bar that fills when it scrolls into view.
+function StudyYears({ years }) {
+  const [start, end] = years.split(/[–-]/).map((y) => y.trim());
+  return (
+    <div className="mt-6">
+      <div className="flex justify-between font-mono text-[11px] text-slate-500">
+        <span>{start}</span>
+        <span>{end}</span>
+      </div>
+      <div className="relative mt-2 h-1.5 rounded-full bg-slate-200 dark:bg-white/[0.07]">
+        <motion.div
+          className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-acc-2 via-acc to-acc-3"
+          initial={{ width: 0 }}
+          whileInView={{ width: '100%' }}
+          viewport={{ once: true, amount: 0.8 }}
+          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+        />
+        <span className="absolute -left-0.5 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 border-acc-2 bg-white dark:bg-ink-900" />
+        <span className="absolute -right-0.5 top-1/2 h-3 w-3 -translate-y-1/2 rounded-full border-2 border-acc-3 bg-white dark:bg-ink-900" />
+      </div>
+    </div>
+  );
+}
+
+const FIRST_VISIBLE = 8;
 
 function Credentials() {
   const [showAll, setShowAll] = useState(false);
@@ -143,71 +165,88 @@ function Credentials() {
   const [gpa, gpaScale] = (school.score.match(/[\d.]+\/[\d.]+/)?.[0] || '').split('/');
   const certificateCount = certifications.filter((c) => c.kind !== 'practice').length;
   const linked = certifications.filter((c) => c.url).length;
+  const shown = showAll ? certifications : certifications.slice(0, FIRST_VISIBLE);
 
   return (
-    <div className="mt-24">
-      <Reveal className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <span className="eyebrow">
-            <FaAward className="text-sm" /> Education &amp; certifications
-          </span>
-          <h3 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-            Learning that <span className="text-gradient font-serif font-normal italic">shows its work</span>.
-          </h3>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <span className="chip inline-flex items-center gap-1.5">
-            <FaAward className="text-acc" /> {certificateCount} certificates
-          </span>
-          {linked > 0 && (
-            <span className="chip inline-flex items-center gap-1.5">
-              <FaCheckCircle className="text-acc" /> {linked} verifiable online
-            </span>
-          )}
-        </div>
-      </Reveal>
-
-      <Reveal className="mt-10">
-        <SpotlightCard className="glass relative overflow-hidden rounded-3xl p-7 sm:p-8">
+    <div className="mt-20 grid grid-cols-1 gap-4 lg:grid-cols-12">
+      {/* Education */}
+      <Reveal className="lg:col-span-4">
+        <SpotlightCard className="glass relative flex h-full flex-col overflow-hidden rounded-3xl p-7">
           <div className="pointer-events-none absolute -left-20 -top-24 h-64 w-64 rounded-full bg-acc-2/15 blur-3xl" />
-          <span className="pointer-events-none absolute -bottom-10 right-56 select-none font-serif text-[9rem] italic leading-none text-slate-900/[0.04] dark:text-white/[0.04]" aria-hidden="true">
+          <span className="pointer-events-none absolute -bottom-8 -right-2 select-none font-serif text-[7.5rem] italic leading-none text-slate-900/[0.04] dark:text-white/[0.045]" aria-hidden="true">
             JMI
           </span>
-          <div className="relative flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-5">
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-acc/10 text-2xl text-acc ring-1 ring-inset ring-acc/25">
-                <FaGraduationCap />
+
+          {/* Three parts spread evenly down the card: school, study years, GPA and counts. */}
+          <div className="relative flex flex-1 flex-col lg:justify-between">
+            <div>
+              <span className="eyebrow">
+                <FaGraduationCap className="text-sm" /> Education
               </span>
-              <div>
-                <span className="eyebrow">Education</span>
-                <h4 className="mt-3 text-2xl font-semibold text-slate-900 sm:text-3xl dark:text-white">{school.institution}</h4>
-                <p className="mt-1 text-slate-600 dark:text-slate-300">{school.degree}</p>
-                <p className="mt-1 text-sm text-slate-500">
-                  {school.location} · {school.year}
-                </p>
-              </div>
+              <h4 className="mt-5 text-2xl font-semibold text-slate-900 dark:text-white">{school.institution}</h4>
+              <p className="mt-1 text-slate-600 dark:text-slate-300">{school.degree}</p>
+              <p className="mt-1 text-sm text-slate-500">{school.location}</p>
             </div>
-            <div className="self-center sm:self-auto">
+
+            <StudyYears years={school.year} />
+
+            <div className="mt-6 flex items-center gap-5 border-t border-slate-200/80 pt-6 dark:border-white/[0.07]">
               <GpaRing value={gpa} scale={gpaScale} />
+              <dl className="space-y-3">
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">Certificates</dt>
+                  <dd className="text-gradient text-2xl font-semibold leading-tight">{certificateCount}</dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">Verifiable online</dt>
+                  <dd className="text-gradient text-2xl font-semibold leading-tight">{linked}</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </SpotlightCard>
       </Reveal>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {(showAll ? certifications : certifications.slice(0, FIRST_VISIBLE)).map((cert, i) => (
-          <CertificateCard key={cert.title} cert={cert} index={i % FIRST_VISIBLE} />
-        ))}
-      </div>
+      {/* Certificates */}
+      <Reveal className="lg:col-span-8" delay={0.08}>
+        <div className="glass relative h-full overflow-hidden rounded-3xl p-6 sm:p-7">
+          {/* Gradient hairline across the top edge */}
+          <span className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-acc to-transparent" />
+          <Guilloche className="-right-20 -top-20 h-56 w-56 opacity-[0.12]" />
 
-      {certifications.length > FIRST_VISIBLE && (
-        <div className="mt-6 flex justify-center">
-          <button type="button" onClick={() => setShowAll((v) => !v)} className="btn-ghost !px-5 !py-2.5 !text-xs" aria-expanded={showAll}>
-            {showAll ? 'Show fewer' : `Show all ${certifications.length}`}
-            <FaChevronDown className={`text-[10px] transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`} />
-          </button>
+          <div className="relative flex flex-wrap items-center justify-between gap-3">
+            <span className="eyebrow">
+              <FaAward className="text-sm" /> Certifications
+            </span>
+            <span className="hidden items-center gap-1.5 font-mono text-[10px] text-slate-500 sm:inline-flex">
+              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-acc/10 text-acc">
+                <FaArrowRight className="-rotate-45 text-[7px]" />
+              </span>
+              opens the credential
+            </span>
+          </div>
+
+          <ul className="relative mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {shown.map((cert, i) => (
+              <CertificateRow key={cert.title} cert={cert} index={i % FIRST_VISIBLE} />
+            ))}
+          </ul>
+
+          {certifications.length > FIRST_VISIBLE && (
+            <div className="relative mt-4 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAll((v) => !v)}
+                aria-expanded={showAll}
+                className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[11px] text-slate-500 transition-colors hover:bg-acc/10 hover:text-acc"
+              >
+                {showAll ? 'Show fewer' : `Show all ${certifications.length}`}
+                <FaChevronDown className={`text-[9px] transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+          )}
         </div>
-      )}
+      </Reveal>
     </div>
   );
 }
