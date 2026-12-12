@@ -50,7 +50,7 @@ export const projects = [
     visual: "interview-ai",
     links: {
       github: "https://github.com/AltamashAhmad/one-point-interview-ai",
-      live: "https://main.d369q8sr84jlxa.amplifyapp.com/",
+      live: null,
     },
     highlights: [
       "Built a responsive React 19 experience with protected routes, persistent sessions, rich Markdown/code rendering, Mermaid diagrams, and real-time streamed AI responses",
