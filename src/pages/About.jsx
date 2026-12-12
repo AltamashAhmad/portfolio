@@ -1,7 +1,8 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { FaGraduationCap, FaExternalLinkAlt, FaAward, FaCheck } from 'react-icons/fa';
-import { education, experience, certifications } from '../data/aboutData';
+import { FaExternalLinkAlt, FaCheck } from 'react-icons/fa';
+import { experience } from '../data/aboutData';
+import Credentials from '../components/Credentials';
 import SectionHeading from '../components/SectionHeading';
 import SpotlightCard from '../components/fx/SpotlightCard';
 import Reveal from '../components/fx/Reveal';
@@ -24,8 +25,6 @@ function About() {
   const timelineRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: timelineRef, offset: ['start 75%', 'end 60%'] });
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-  const school = education[0];
-  const [gpa, gpaScale] = (school.score.match(/[\d.]+\/[\d.]+/)?.[0] || '').split('/');
 
   return (
     <section id="about" className="relative py-24 sm:py-32">
@@ -109,55 +108,7 @@ function About() {
           </div>
         </div>
 
-        {/* Education + certifications bento */}
-        <div className="mt-20 grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <SpotlightCard className="glass relative h-full overflow-hidden rounded-3xl p-7">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-acc-2/20 blur-3xl" />
-              <span className="eyebrow">
-                <FaGraduationCap className="text-sm" /> Education
-              </span>
-              <h3 className="mt-5 text-2xl font-semibold text-slate-900 dark:text-white">{school.institution}</h3>
-              <p className="mt-1 text-slate-600 dark:text-slate-300">{school.degree}</p>
-              <p className="mt-1 text-sm text-slate-500">
-                {school.location} · {school.year}
-              </p>
-
-              <div className="mt-8 flex items-end gap-3">
-                <span className="text-gradient text-6xl font-semibold tracking-tight">{gpa}</span>
-                <span className="mb-2 font-mono text-xs text-slate-500">/ {gpaScale} GPA</span>
-              </div>
-
-              <div className="mt-8 flex flex-wrap gap-2 border-t border-slate-200/80 pt-5 dark:border-white/[0.06]">
-                {school.highlights.map((item) => (
-                  <span key={item} className="chip">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </SpotlightCard>
-          </Reveal>
-
-          <Reveal delay={0.1} className="lg:col-span-7">
-            <div className="glass h-full rounded-3xl p-7">
-              <span className="eyebrow">
-                <FaAward className="text-sm" /> Certifications &amp; rigor
-              </span>
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {certifications.map((cert) => (
-                  <SpotlightCard
-                    key={cert.title}
-                    className="rounded-2xl border border-slate-200/80 bg-white/60 p-4 transition-transform duration-300 hover:-translate-y-0.5 dark:border-white/[0.06] dark:bg-white/[0.02]"
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-acc">{cert.issuer}</p>
-                    <h4 className="mt-1.5 text-sm font-semibold text-slate-900 dark:text-white">{cert.title}</h4>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{cert.focus}</p>
-                  </SpotlightCard>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        </div>
+        <Credentials />
       </div>
     </section>
   );

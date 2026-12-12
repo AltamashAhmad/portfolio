@@ -21,42 +21,91 @@ export const education = [
     score: "GPA: 8.71/10",
     highlights: [
       "SOLID Principles (Scaler)",
-      "Oracle Java Foundations",
-      "Hands-On SQL",
+      "Oracle Java Foundations (LinkedIn Learning)",
+      "Hands-On Introduction: SQL (LinkedIn Learning)",
       "500+ DSA problems solved, 235+ on LeetCode",
     ],
   },
 ];
 
+// Certificates as listed on LinkedIn (Licenses & certifications), plus the two Mercor
+// certificates. Links are the "Show credential" targets from LinkedIn.
 export const certifications = [
   {
+    title: "Legacy JavaScript Algorithms and Data Structures V7",
+    issuer: "freeCodeCamp",
+    issued: "Oct 2026",
+    credentialId: "fcc6e4f7d36-25b1-4db3-a886-d86e685455ac-ljaads",
+    url: "https://www.freecodecamp.org/certification/fcc6e4f7d36-25b1-4db3-a886-d86e685455ac/javascript-algorithms-and-data-structures",
+    focus: "JavaScript fundamentals, algorithm scripting and data structures",
+  },
+  {
     title: "Introduction to Agents",
-    issuer: "Mercor · Cert # MRC-2026-WFHN4LKK",
+    issuer: "Mercor",
+    issued: "2026",
+    credentialId: "MRC-2026-WFHN4LKK",
     focus: "Agent workflows, tool use, and evaluating agent behaviour",
   },
   {
     title: "Mastering Model Mechanics",
-    issuer: "Mercor · Cert # MRC-2026-3B4LVW3W",
+    issuer: "Mercor",
+    issued: "2026",
+    credentialId: "MRC-2026-3B4LVW3W",
     focus: "How language models work and how to evaluate their outputs",
   },
   {
-    title: "SOLID Principles & Low-Level Design",
+    title: "SOLID Principles Every Developer Must Know",
     issuer: "Scaler",
-    focus: "Object-oriented architecture, modular design patterns, and maintainable enterprise codebases",
+    issued: "May 2025",
+    url: "https://drive.google.com/file/d/10JhxLc7O4GrKPIN0KlRhHkbEsC__TVFf/view?usp=sharing",
+    focus: "The five SOLID principles for maintainable object-oriented design",
   },
   {
     title: "Oracle Java Foundations",
-    issuer: "Oracle",
-    focus: "Core Java, data structures, concurrency fundamentals, and JVM memory model",
+    issuer: "LinkedIn Learning",
+    issued: "Jan 2025",
+    url: "https://www.linkedin.com/learning/certificates/eaba3e03f6da077b39e09b1f667c948afbc4a23d50bebe25e7db0d6c2b9e2ed8/",
+    focus: "Core Java: data types, control flow, arrays, and classes and objects",
   },
   {
-    title: "Hands-On SQL & Relational Modeling",
-    issuer: "Technical Certification",
-    focus: "Query optimization, indexing strategies, transactional isolation, and pessimistic locking",
+    title: "Hands-On Introduction: SQL",
+    issuer: "LinkedIn Learning",
+    issued: "Jan 2025",
+    url: "https://www.linkedin.com/learning/certificates/5c5e532015f892c0f995919d41f60d6fe120d81a6187379ab1413ecd94930bed/",
+    focus: "Writing SQL queries to read, filter, join and summarise data",
+  },
+  {
+    title: "Beginning C++ Programming - From Beginner to Beyond",
+    issuer: "Udemy",
+    issued: "Jun 2024",
+    credentialId: "UC-c314ba19-33bc-4910-8e34-7876bc7636f9",
+    url: "https://ude.my/UC-c314ba19-33bc-4910-8e34-7876bc7636f9",
+    focus: "C++ and object-oriented programming",
+  },
+  {
+    title: "Web Development Bootcamp",
+    issuer: "Udemy",
+    issued: "May 2024",
+    credentialId: "5f4f1d9b-822d-45db-ab15-4e69af03d1ea",
+    url: "https://ude.my/UC-5f4f1d9b-822d-45db-ab15-4e69af03d1ea",
+    focus: "Full-stack web development, including jQuery and React",
+  },
+  {
+    title: "Data Structures in C++ Course",
+    issuer: "Scaler",
+    focus: "Core data structures implemented in C++",
+  },
+  {
+    title: "Master Data Structures and Algorithms using C++",
+    issuer: "Coding Blocks",
+    issued: "Feb 2023",
+    credentialId: "SEP222PND0002",
+    focus: "Data structures and algorithms in C++",
   },
   {
     title: "500+ Data Structures & Algorithms",
     issuer: "LeetCode (235+) & Competitive Platforms",
+    kind: "practice", // problem-solving record, not a certificate
     focus: "Graph algorithms, dynamic programming, trees, concurrency, and system design trade-offs",
   },
 ];
