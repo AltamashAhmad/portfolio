@@ -88,7 +88,7 @@ function Terminal() {
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
         </div>
-        <span className="text-[10px] text-slate-500">exploit → fix → re-test</span>
+        <span className="text-[10px] text-slate-400">exploit → fix → re-test</span>
         <a
           href="https://github.com/AltamashAhmad/api-security-lab"
           target="_blank"
@@ -104,7 +104,7 @@ function Terminal() {
           if (line.type === 'cmd') return <Prompt key={i}>{line.text}</Prompt>;
           if (line.type === 'head')
             return (
-              <div key={i} className="grid grid-cols-[1fr_auto_auto] gap-x-4 pt-1 text-[10px] uppercase tracking-wider text-slate-500">
+              <div key={i} className="grid grid-cols-[1fr_auto_auto] gap-x-4 pt-1 text-[10px] uppercase tracking-wider text-slate-400">
                 <span>attack</span>
                 <span className="w-14 text-right">no fix</span>
                 <span className="w-20 text-right">fixed</span>

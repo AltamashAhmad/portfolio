@@ -15,7 +15,7 @@ import {
 import { fetchGitHubStats } from '../utils/githubStats';
 import { profileSummary } from '../data/aboutData';
 import { skillsData } from '../data/skillsData';
-import { useTheme } from '../contexts/ThemeContext';
+import { useTheme } from '../contexts/theme';
 import Terminal from '../components/fx/Terminal';
 import CountUp from '../components/fx/CountUp';
 import Magnetic from '../components/fx/Magnetic';
@@ -33,7 +33,7 @@ const FOCUS_AREAS = ['API security', 'enterprise GenAI', 'production APIs'];
 const fadeUp = (delay) => ({
   initial: { opacity: 0, y: 24, filter: 'blur(8px)' },
   animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
-  transition: { duration: 0.9, delay, ease: EASE },
+  transition: { duration: 0.7, delay, ease: EASE },
 });
 
 const COMPANIES = [
@@ -141,19 +141,19 @@ function Home() {
             </motion.div>
 
             <h1 className="mt-7 flex flex-col text-[3.4rem] font-semibold leading-[0.92] tracking-[-0.05em] text-slate-900 dark:text-white sm:text-7xl lg:text-[6rem]">
-              <SplitText text="Altamash" delay={0.2} />
+              <SplitText text="Altamash" delay={0.1} />
               <span className="flex items-end gap-4">
-                <SplitText text="Ahmad" delay={0.45} />
+                <SplitText text="Ahmad" delay={0.25} />
                 <motion.span
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 0.9, duration: 0.6, ease: EASE }}
+                  transition={{ delay: 0.6, duration: 0.6, ease: EASE }}
                   className="mb-[0.22em] h-3 w-3 rounded-full bg-gradient-to-br from-acc to-acc-2 shadow-[0_0_20px_rgb(var(--acc)/0.9)] sm:h-4 sm:w-4"
                 />
               </span>
             </h1>
 
-            <motion.p {...fadeUp(0.75)} className="mt-6 text-xl font-medium text-slate-800 dark:text-slate-100 sm:text-2xl">
+            <motion.p {...fadeUp(0.3)} className="mt-6 text-xl font-medium text-slate-800 dark:text-slate-100 sm:text-2xl">
               Full-Stack Software Engineer
               <span className="mt-1 block">
                 <span className="font-serif text-[1.15em] font-normal italic text-slate-500 dark:text-slate-400">focused on</span>{' '}
@@ -161,13 +161,13 @@ function Home() {
               </span>
             </motion.p>
 
-            <motion.p {...fadeUp(0.9)} className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
+            <motion.p {...fadeUp(0.4)} className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
               3+ years building production web apps and APIs with Next.js, NestJS and PostgreSQL. I find and fix broken
               access control, authentication flaws, race conditions and missing rate limits, and prove every fix with an
               exploit test.
             </motion.p>
 
-            <motion.div {...fadeUp(1.05)} className="mt-8 flex flex-wrap items-center gap-3">
+            <motion.div {...fadeUp(0.5)} className="mt-8 flex flex-wrap items-center gap-3">
               <Magnetic>
                 <button onClick={() => scrollTo('#projects')} className="btn-primary group">
                   View projects
@@ -182,7 +182,7 @@ function Home() {
               </Magnetic>
             </motion.div>
 
-            <motion.div {...fadeUp(1.2)} className="mt-8 flex items-center gap-2">
+            <motion.div {...fadeUp(0.6)} className="mt-8 flex items-center gap-2">
               {SOCIALS.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}
@@ -195,7 +195,7 @@ function Home() {
                   <Icon className="text-[15px]" />
                 </a>
               ))}
-              <span className="ml-3 hidden font-mono text-[11px] text-slate-400 sm:inline">
+              <span className="ml-3 hidden font-mono text-[11px] text-slate-500 dark:text-slate-400 sm:inline">
                 press <kbd className="rounded border border-slate-300 px-1 dark:border-white/15">⌘K</kbd> to jump anywhere
               </span>
             </motion.div>
@@ -216,7 +216,7 @@ function Home() {
             <FloatingBadge delay={1.4} className="left-0 top-[14%] hidden sm:flex">
               <FaShieldAlt className="text-emerald-500" />
               <span className="font-mono text-slate-700 dark:text-slate-200">
-                BOLA <span className="text-rose-500">200</span> → <span className="text-emerald-500">404</span>
+                BOLA <span className="text-rose-700 dark:text-rose-400">200</span> → <span className="text-emerald-700 dark:text-emerald-400">404</span>
               </span>
             </FloatingBadge>
             <FloatingBadge delay={1.7} className="bottom-[12%] right-0 hidden sm:flex">
@@ -235,7 +235,7 @@ function Home() {
         {/* ---------- Proof strip: live terminal + candidate card ---------- */}
         <div className="relative z-10 grid grid-cols-1 gap-4 pb-20 pt-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
               <span className="text-emerald-500">●</span> Live replay · API Security Lab
             </p>
             <Terminal />
@@ -265,7 +265,7 @@ function Home() {
                     <span className="text-slate-700 dark:text-slate-300">
                       <strong className="font-semibold text-slate-900 dark:text-white">{c.name}</strong> · {c.note}
                     </span>
-                    <span className="shrink-0 font-mono text-[10px] text-slate-500">{c.dates}</span>
+                    <span className="shrink-0 font-mono text-[10px] text-slate-500 dark:text-slate-400">{c.dates}</span>
                   </li>
                 ))}
               </ul>

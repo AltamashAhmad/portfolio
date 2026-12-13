@@ -76,7 +76,7 @@ function About() {
                       <span className="inline-block rounded-full border border-slate-200 bg-white/70 px-3 py-1 font-mono text-xs font-medium text-slate-700 tabular-nums dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200">
                         {formatDate(exp.startDate)} – {formatDate(exp.endDate)}
                       </span>
-                      <span className="mt-1.5 block font-mono text-[11px] text-slate-500">
+                      <span className="mt-1.5 block font-mono text-[11px] text-slate-500 dark:text-slate-400">
                         {calculateDuration(exp.startDate, exp.endDate)}
                       </span>
                     </div>

@@ -51,7 +51,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, index }, ref) {
                   <span className="h-2 w-2 rounded-full bg-rose-500/80" />
                   <span className="h-2 w-2 rounded-full bg-amber-400/80" />
                   <span className="h-2 w-2 rounded-full bg-emerald-500/80" />
-                  <span className="ml-2 truncate font-mono text-[10px] text-slate-500">
+                  <span className="ml-2 truncate font-mono text-[10px] text-slate-400">
                     {(project.links.github || '').replace('https://github.com/', 'github.com/')}
                   </span>
                 </div>

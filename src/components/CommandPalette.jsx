@@ -15,7 +15,7 @@ import {
   FaAdjust,
   FaArrowRight,
 } from 'react-icons/fa';
-import { useTheme } from '../contexts/ThemeContext';
+import { useTheme } from '../contexts/theme';
 import { profileSummary } from '../data/aboutData';
 
 const OPEN_EVENT = 'open-command-palette';
@@ -168,14 +168,14 @@ function CommandPalette() {
                   aria-label="Search commands"
                   className="h-14 flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 dark:text-white"
                 />
-                <kbd className="rounded-md border border-slate-200 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:border-white/10">
+                <kbd className="rounded-md border border-slate-200 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400 dark:border-white/10">
                   ESC
                 </kbd>
               </div>
 
               <ul className="max-h-[50vh] overflow-y-auto p-2">
                 {results.length === 0 && (
-                  <li className="px-3 py-8 text-center text-sm text-slate-500">Nothing matches “{query}”.</li>
+                  <li className="px-3 py-8 text-center text-sm text-slate-500 dark:text-slate-400">Nothing matches “{query}”.</li>
                 )}
                 {results.map((command, i) => {
                   const showGroup = command.group !== lastGroup;
