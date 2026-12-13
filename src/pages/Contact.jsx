@@ -81,7 +81,7 @@ function Contact() {
                 <p className="mt-5 leading-relaxed text-slate-600 dark:text-slate-400">
                   Open to Full-Stack, Application Security and Enterprise GenAI roles. Based in{' '}
                   <strong className="font-semibold text-slate-900 dark:text-white">{profileSummary.location}</strong> and{' '}
-                  <strong className="font-semibold text-slate-900 dark:text-white">open to remote opportunities</strong>.
+                  <strong className="font-semibold text-slate-900 dark:text-white">open to new opportunities</strong>.
                 </p>
 
                 <div className="mt-8 space-y-2.5">
