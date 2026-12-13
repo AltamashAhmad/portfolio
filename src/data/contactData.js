@@ -22,7 +22,7 @@ export const contactInfo = [
   {
     icon: FaMapMarkerAlt,
     title: 'Location',
-    value: 'Abu Dhabi, UAE · Open to Remote Opportunities',
+    value: 'Abu Dhabi, UAE · Open to new opportunities',
     link: null,
   },
   {

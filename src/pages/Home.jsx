@@ -132,7 +132,7 @@ function Home() {
                 <span className="absolute inline-flex h-full w-full animate-pulseRing rounded-full bg-emerald-400" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              <span className="font-medium text-slate-700 dark:text-slate-200">{profileSummary.relocation}</span>
+              <span className="font-medium text-slate-700 dark:text-slate-200">{profileSummary.availability}</span>
               <span className="text-slate-300 dark:text-white/20">/</span>
               <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400">
                 <FaMapMarkerAlt className="text-[10px]" />

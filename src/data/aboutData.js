@@ -2,7 +2,7 @@ export const profileSummary = {
   name: "Altamash Ahmad",
   title: "Full-Stack Software Engineer – API Security & Enterprise GenAI",
   location: "Abu Dhabi, UAE",
-  relocation: "Open to Remote Opportunities",
+  availability: "Open to new opportunities",
   email: "altamashahmadajaz2@gmail.com",
   phone: "+971-568408658",
   linkedin: "https://www.linkedin.com/in/altamash9648/",
