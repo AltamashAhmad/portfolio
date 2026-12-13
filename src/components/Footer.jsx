@@ -23,7 +23,7 @@ function Footer() {
       <div className="mx-auto max-w-6xl px-5 pt-16 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500">Have a role in mind?</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Have a role in mind?</p>
             <a
               href={`mailto:${profileSummary.email}`}
               className="mt-3 block break-all text-2xl font-semibold text-slate-900 transition-colors hover:text-acc dark:text-white sm:text-3xl"
@@ -46,7 +46,7 @@ function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col-reverse items-start justify-between gap-6 border-t border-slate-200/80 py-6 dark:border-white/[0.06] sm:flex-row sm:items-center">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             © {new Date().getFullYear()} {profileSummary.name} · {profileSummary.location} · Built with React, Three.js &amp; Framer
             Motion
           </p>

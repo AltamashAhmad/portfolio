@@ -46,7 +46,7 @@ export const projects = [
     ],
     startDate: "2025-01-01",
     endDate: null,
-    image: "/projectImage/Ai.png",
+    image: "/projectImage/Ai.jpg",
     visual: "interview-ai",
     links: {
       github: "https://github.com/AltamashAhmad/one-point-interview-ai",
@@ -74,7 +74,7 @@ export const projects = [
     ],
     startDate: "2024-02-01",
     endDate: "2024-05-01",
-    image: "/projectImage/drone.png",
+    image: "/projectImage/drone.jpg",
     visual: "drone",
     links: {
       github: "https://github.com/AltamashAhmad/Drone-Survey-Management-System",
@@ -102,7 +102,7 @@ export const projects = [
     ],
     startDate: "2024-01-01",
     endDate: "2024-03-15",
-    image: "/projectImage/property.png",
+    image: "/projectImage/property.jpg",
     visual: "property",
     links: {
       github: "https://github.com/AltamashAhmad/Property-Listing-System",

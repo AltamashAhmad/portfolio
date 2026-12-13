@@ -177,12 +177,13 @@ function HeroScene({ dark = true }) {
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
     let frame = 0;
     let inView = true;
 
     const tick = () => {
-      const dt = Math.min(clock.getDelta(), 0.05);
+      timer.update();
+      const dt = Math.min(timer.getDelta(), 0.05);
       globe.rotation.y += dt * 0.12;
       globe.rotation.x += (pointer.y * 0.6 - globe.rotation.x) * 0.04;
       globe.rotation.z += (-pointer.x * 0.25 - globe.rotation.z) * 0.04;
@@ -200,7 +201,7 @@ function HeroScene({ dark = true }) {
 
     const start = () => {
       if (frame || reducedMotion || !inView || document.hidden) return;
-      clock.getDelta();
+      timer.update(); // skip the time spent paused
       frame = requestAnimationFrame(tick);
     };
     const stop = () => {
@@ -223,6 +224,7 @@ function HeroScene({ dark = true }) {
 
     return () => {
       stop();
+      timer.dispose();
       intersection.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener('pointermove', onPointerMove);

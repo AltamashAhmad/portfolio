@@ -54,7 +54,7 @@ function Skills() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.25 }}
-            className="mb-8 max-w-3xl font-mono text-xs leading-relaxed text-slate-500"
+            className="mb-8 max-w-3xl font-mono text-xs leading-relaxed text-slate-500 dark:text-slate-400"
           >
             {'// '}
             {active?.description}

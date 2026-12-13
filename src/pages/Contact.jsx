@@ -95,7 +95,7 @@ function Contact() {
                           <info.icon className="h-4 w-4" />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">{info.title}</p>
+                          <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">{info.title}</p>
                           {info.link ? (
                             <a
                               href={info.link}
